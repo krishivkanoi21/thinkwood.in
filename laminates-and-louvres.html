@@ -77,9 +77,12 @@
 <meta name="twitter:image" content="https://thinkwood.in/images/og-cover.jpg">
 <meta name="twitter:image:alt" content="The Thinkwood Decorative Woods experience centre in Kolkata, with cladding, laminate and louvre samples on display">
 <meta name="theme-color" content="#FAFAF6">
-<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
-<link rel="icon" type="image/png" sizes="180x180" href="favicon.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=3">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -421,6 +424,108 @@ section[id]{scroll-margin-top:132px}
 .gnav:hover{background:#fff}
 @media (hover:none){.gnav{opacity:.82}}
 @media (max-width:620px){.gnav{width:34px;height:34px}}
+/* ===== immersive layer: product strip, full view, mobile contact bar ===== */
+.jump{position:sticky;top:var(--tbh,96px);z-index:50;background:rgba(245,239,228,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(var(--gut)*-1) 1.4rem;padding:.65rem var(--gut) .55rem}
+.jump-in{display:flex;gap:.8rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jump-in::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:72px;text-decoration:none}
+.jump img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--cream);box-shadow:0 0 0 1px var(--rule);transition:box-shadow .2s}
+.jump span{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;color:var(--oak)}
+.jump a.is-on img{box-shadow:0 0 0 2px var(--oak)}
+.jump a.is-on span{color:var(--bark);font-weight:500}
+.pcard,.coll{scroll-margin-top:calc(var(--tbh,96px) + var(--jh,100px) + 14px)}
+.pcard.reveal,.coll.reveal{transform:none;transition:opacity .7s var(--ease)}
+.pcard.flash,.coll.flash{animation:cardflash 2.4s var(--ease)}
+@keyframes cardflash{0%,55%{box-shadow:0 0 0 3px var(--sand)}100%{box-shadow:0 0 0 0 rgba(201,169,122,0)}}
+.pcard h3,.coll h3{cursor:pointer}
+.jump span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.qv-sw{margin-top:1rem}
+.qv-sw .sw-list{max-height:none}
+.pcard-zoom{position:absolute;top:.6rem;right:.6rem;z-index:8;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--bark);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px rgba(46,31,15,.22)}
+.pcard-zoom svg{position:static;width:17px;height:17px;fill:currentColor}
+.pcard-foot .view{padding:.6rem 1.1rem}
+
+.qv[hidden]{display:none}
+.qv{position:fixed;inset:0;z-index:120;background:rgba(20,12,4,.62);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+.qv.open{opacity:1}
+.qv-box{background:var(--light);width:min(1040px,94vw);height:min(640px,90vh);display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;transform:translateY(18px);transition:transform .35s var(--ease)}
+.qv.open .qv-box{transform:none}
+.qv-gal{position:relative;background:#1a1206;min-height:0}
+.qv-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qv-track::-webkit-scrollbar{display:none}
+.qv-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.qv-count{position:absolute;left:.9rem;bottom:.9rem;font-size:.66rem;letter-spacing:.18em;color:#fff;background:rgba(0,0,0,.45);padding:.3rem .65rem}
+.qv-close{position:absolute;top:.8rem;right:.8rem;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--bark);font-size:1.6rem;line-height:1;cursor:pointer}
+.qv-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer}
+.qv-arrow svg{width:16px;height:16px;fill:var(--bark)}
+.qv-prev{left:.8rem}.qv-next{right:.8rem}.qv-next svg{transform:rotate(180deg)}
+.qv-info{padding:2.2rem 2.2rem 1.6rem;overflow-y:auto;display:flex;flex-direction:column}
+.qv-info .sec-tag{margin-bottom:.8rem}
+.qv-info h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.qv-thumbs{display:flex;gap:.5rem;margin:1.1rem 0 .2rem}
+.qv-thumbs button{width:58px;height:44px;padding:0;border:0;cursor:pointer;opacity:.55;outline:1px solid var(--rule);transition:opacity .2s}
+.qv-thumbs button.is-on{opacity:1;outline:2px solid var(--oak)}
+.qv-thumbs img{width:100%;height:100%;object-fit:cover}
+.qv-desc{margin:.9rem 0 0;font-size:.9rem;line-height:1.8;color:rgba(46,31,15,.7)}
+.qv-info .specs{margin:1.1rem 0 0}
+.qv-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:1.4rem}
+.qv-wa{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;flex:1 1 100%;min-height:48px;background:#25D366;color:#fff;text-decoration:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.qv-wa svg{width:21px;height:21px;fill:#fff;flex:0 0 21px}
+.qv-wa:hover{background:#1EBE5B}
+.qv-acts .btn-sm,.qv-acts .dl-link{flex:1;justify-content:center;min-height:44px}
+body.qv-lock{overflow:hidden}
+
+.mbar{display:none}
+@media (max-width:900px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:rgba(250,250,246,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--rule)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--oak);color:var(--oak);font-weight:400}
+  .mbar svg{width:17px;height:17px;fill:currentColor}
+  .mbar .m-wa svg{width:20px;height:20px}
+  .mbar .m-wa{background:#25D366;border-color:#25D366;color:#fff}
+  .mbar .m-rate{background:var(--bark);border-color:var(--bark);color:var(--cream)}
+  .wa-fab{display:none}
+  body{padding-bottom:66px}
+}
+@media (max-width:760px){
+  .qv{align-items:stretch}
+  .qv-box{width:100%;height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .qv-gal{height:54vh}
+  .qv-arrow{display:none}
+  .qv-info{padding:1.3rem var(--gut) 0}
+  .qv-thumbs{display:none}
+  .qv-acts{position:sticky;bottom:0;background:var(--light);margin:0 calc(var(--gut)*-1);padding:.7rem var(--gut) calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+}
+@media (max-width:620px){
+  /* photo first on phones */
+  .hero{padding:0 0 1.6rem}
+  .hero-grid{gap:1.3rem}
+  .hero-shot{order:-1;margin:0 calc(var(--gut)*-1)!important;padding:0;border:0;position:relative}
+  .hero-shot img{height:min(48vh,420px)!important;min-height:250px}
+  .hero-shot figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:1.6rem var(--gut) .7rem;border:0;color:var(--cream);font-size:.58rem;background:linear-gradient(to top,rgba(26,14,5,.8),transparent)}
+  .hero .sec-tag{margin-bottom:.7rem}
+  .hero h1{font-size:2.25rem}
+  .hero .lede,.hero-btns{display:none}
+  .hero-facts{margin-top:1rem;padding-top:.8rem;gap:.25rem 1.2rem;font-size:.64rem}
+  [data-products]{padding-top:1.8rem}
+  [data-products] .sec-head{margin-bottom:1rem}
+  [data-products] .sec-head .lede{display:none}
+  [data-products] h2{font-size:1.9rem}
+  .jump{margin-bottom:1rem}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut)*-1) 1.1rem;padding:0 var(--gut)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:.45rem .9rem}
+  .grid{gap:1rem}
+  .pcard-body{padding:1rem 1.05rem 1.05rem}
+  .pcard-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.35rem;font-size:.88rem}
+  .pcard .specs,.coll .specs,.coll .consent{display:none}
+  .coll{padding:1.1rem 1.05rem 1.1rem}
+  .coll-inner>p:not(.consent):not(.sw-title){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem}
+  .coll-foot{gap:.45rem}
+  .coll-foot>*{padding-left:.3rem;padding-right:.3rem;letter-spacing:.06em;white-space:nowrap}
+  .pcard-foot{margin-top:.9rem;gap:.45rem}
+  .pcard-foot>*{padding-left:.4rem;padding-right:.4rem;letter-spacing:.1em;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.pcard.flash{animation:none;box-shadow:0 0 0 3px var(--sand)}}
 </style>
 </head>
 <body>
@@ -475,14 +580,14 @@ section[id]{scroll-margin-top:132px}
     </div>
 
     <figure class="detail hero-shot dr" style="margin:0">
-      <img src="images/hero-laminates-louvres.jpg" alt="Dining room feature wall in sage-green HDHMR fluted panelling">
+      <img fetchpriority="high" src="images/hero-laminates-louvres.jpg" alt="Dining room feature wall in sage-green HDHMR fluted panelling">
       <figcaption>HDHMR Designer Panels — dining feature wall, fluted finish</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ===== LAMINATES ===== -->
-<section class="sec sec--cream" id="laminates">
+<section class="sec sec--cream" id="laminates" data-products>
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="sec-tag">01 — Laminates</p>
@@ -492,14 +597,18 @@ section[id]{scroll-margin-top:132px}
         comes with a physical sample before you commit.</p>
     </div>
 
+    <nav class="jump" aria-label="Jump to a product"><div class="jump-in"></div></nav>
+
+
     <div class="grid" id="laminateGrid">
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="originals-mcs" data-short="Originals MCS">
         <div class="pcard-media">
           <span class="pcard-tag">Laminate</span>
           <img src="images/card-originals-mcs.jpg" alt="Originals MCS woven-texture finish close-up" loading="lazy" data-g>
             <img data-g data-src="images/laminates/originals-mcs-2.jpg" alt="Originals MCS laminate in teal">
             <img data-g data-src="images/laminates/originals-mcs-3.jpg" alt="Originals MCS laminate in a white quilted texture">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Originals MCS</h3>
@@ -510,16 +619,17 @@ section[id]{scroll-margin-top:132px}
             <li>Textures <b>Plain / Weave / Check / Leather</b></li>
             <li>Edge band <b>25 mm matching</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Originals MCS">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-originals-mcs.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Originals MCS">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-originals-mcs.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="super-matt" data-short="Super Matt">
         <div class="pcard-media">
           <span class="pcard-tag">Laminate</span>
           <img src="images/card-super-matt.jpg" alt="Super Matt colour swatch chart" loading="lazy" data-g>
             <img data-g data-src="images/laminates/super-matt-2.jpg" alt="Super Matt laminate shades in neutrals">
             <img data-g data-src="images/laminates/super-matt-3.jpg" alt="Super Matt laminate shades in greys and blues">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Super Matt</h3>
@@ -530,16 +640,17 @@ section[id]{scroll-margin-top:132px}
             <li>Durability <b>10 years</b></li>
             <li>Edge band <b>Not required</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Super Matt">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-super-matt.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Super Matt">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-super-matt.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="high-gloss-polymer" data-short="High Gloss Polymer">
         <div class="pcard-media">
           <span class="pcard-tag">Laminate</span>
           <img src="images/high-gloss/kitchen-black.jpg" alt="Black high gloss polymer laminate kitchen with an island" loading="lazy" data-g>
             <img data-g data-src="images/high-gloss/kitchen-navy.jpg" alt="Navy blue high gloss polymer kitchen shutters">
             <img data-g data-src="images/high-gloss/kitchen-yellow.jpg" alt="Yellow high gloss polymer kitchen island">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>High Gloss Polymer</h3>
@@ -550,16 +661,17 @@ section[id]{scroll-margin-top:132px}
             <li>Bend <b>180°</b></li>
             <li>Core <b>Unicore</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="High Gloss Polymer">Get Rate</button><a class="dl-link" href="high-gloss-laminates.html">View Range<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="High Gloss Polymer">Get Rate</button><a class="dl-link" href="high-gloss-laminates.html">View Range<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="surface-matters" data-short="Surface Matters">
         <div class="pcard-media">
           <span class="pcard-tag">Laminate</span>
           <img src="images/card-surface-matters.jpg" alt="Surface Matters marble-look laminate finish" loading="lazy" data-g>
             <img data-g data-src="images/laminates/surface-matters-2.jpg" alt="Surface Matters laminate in Country Cedar">
             <img data-g data-src="images/laminates/surface-matters-3.jpg" alt="Surface Matters laminate in Peruvian Walnut">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Surface Matters</h3>
@@ -570,7 +682,7 @@ section[id]{scroll-margin-top:132px}
             <li>Thickness <b>1.00 / 1.25 mm</b></li>
             <li>Sheet <b>1220×2440 mm (4'×8')</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Surface Matters">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-surface-matters.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Surface Matters">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-surface-matters.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
@@ -579,7 +691,7 @@ section[id]{scroll-margin-top:132px}
 </section>
 
 <!-- ===== LOUVRES & PANELS ===== -->
-<section class="sec sec--cream" id="materials">
+<section class="sec sec--cream" id="materials" data-products>
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="sec-tag">02 — Louvres &amp; Panels</p>
@@ -589,14 +701,18 @@ section[id]{scroll-margin-top:132px}
         physical sample before you commit.</p>
     </div>
 
+    <nav class="jump" aria-label="Jump to a product"><div class="jump-in"></div></nav>
+
+
     <div class="grid" id="cardGrid">
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="snazzy-bamboo-louvres" data-short="Snazzy Bamboo Louvres">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre</span>
           <img src="images/portfolio-snazzy-living-room.jpg" alt="Snazzy Bamboo Louvres fluted profile, charcoal finish" loading="lazy" data-g>
             <img data-g data-src="images/laminates/snazzy-bamboo-louvres-2.jpg" alt="Snazzy bamboo louvres in a sand finish">
             <img data-g data-src="images/laminates/snazzy-bamboo-louvres-3.jpg" alt="Snazzy bamboo louvres in a dark finish">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Snazzy Bamboo Louvres</h3>
@@ -607,16 +723,17 @@ section[id]{scroll-margin-top:132px}
             <li>Sheet <b>3000×1220 mm</b></li>
             <li>Finishes <b>30</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Snazzy Bamboo Louvres">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-snazzy-bamboo-louvres.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Snazzy Bamboo Louvres">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-snazzy-bamboo-louvres.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="trendy-louvres-mcs" data-short="Trendy Louvres &amp; MCS">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre + Sheet</span>
           <img src="images/portfolio-trendy-reading-corner.jpg" alt="Trendy Louvres and MCS fluted profile, slate finish" loading="lazy" data-g>
             <img data-g data-src="images/laminates/trendy-louvres-mcs-2.jpg" alt="Trendy louvres in a deep teal finish">
             <img data-g data-src="images/laminates/trendy-louvres-mcs-3.jpg" alt="Mineral composite sheet in a stone texture">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Trendy Louvres &amp; MCS</h3>
@@ -627,16 +744,17 @@ section[id]{scroll-margin-top:132px}
             <li>Profile <b>L-8</b></li>
             <li>Finishes <b>10</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Trendy Louvres &amp; MCS">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-trendy-louvres-mcs.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Trendy Louvres &amp; MCS">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-trendy-louvres-mcs.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="woodvents-louvres" data-short="Woodvents Louvres">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre</span>
           <img src="images/portfolio-woodvents-living-room.jpg" alt="Woodvents Louvres fluted profile in a timber finish" loading="lazy" data-g>
             <img data-g data-src="images/laminates/woodvents-louvres-2.jpg" alt="Woodvents louvres in a walnut finish">
             <img data-g data-src="images/laminates/woodvents-louvres-3.jpg" alt="Woodvents louvres in a natural oak finish">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Woodvents Louvres</h3>
@@ -647,16 +765,17 @@ section[id]{scroll-margin-top:132px}
             <li>Thickness <b>11 / 6 mm</b></li>
             <li>Finishes <b>22</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Woodvents Louvres">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-woodvents-louvres.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Woodvents Louvres">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-woodvents-louvres.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="elemet-panels" data-short="Elemet Panels">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre Panel</span>
           <img src="images/card-elemet-panels.jpg" alt="Elemet Panels square-rib texture close-up" loading="lazy" data-g>
             <img data-g data-src="images/laminates/elemet-panels-2.jpg" alt="Elemet panels in a brushed gold finish">
             <img data-g data-src="images/laminates/elemet-panels-3.jpg" alt="Elemet panels in an olive finish">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Elemet Panels</h3>
@@ -667,16 +786,17 @@ section[id]{scroll-margin-top:132px}
             <li>Depths <b>6–11 mm</b></li>
             <li>Finishes <b>15</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Elemet Panels">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-elemet-panels.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Elemet Panels">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-elemet-panels.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="groove-in-wood" data-short="Groove in Wood">
         <div class="pcard-media">
           <span class="pcard-tag">Groove Panel</span>
           <img src="images/portfolio-groove-lounge-alcove.jpg" alt="Groove in Wood reeded panel in a natural oak finish" loading="lazy" data-g>
             <img data-g data-src="images/laminates/groove-in-wood-2.jpg" alt="Groove in Wood panelling in a dark oak finish">
             <img data-g data-src="images/laminates/groove-in-wood-3.jpg" alt="Groove in Wood panelling in a grey wash">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Groove in Wood</h3>
@@ -687,16 +807,17 @@ section[id]{scroll-margin-top:132px}
             <li>Thickness <b>9 mm</b></li>
             <li>Finishes <b>10</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Groove in Wood">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-groove-in-wood.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Groove in Wood">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-groove-in-wood.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="cressida-skirting" data-short="Cressida Skirting">
         <div class="pcard-media">
           <span class="pcard-tag">Skirting</span>
           <img src="images/site-cressida-reception.jpg" alt="Cressida Skirting profile in a timber finish" loading="lazy" data-g>
             <img data-g data-src="images/laminates/cressida-skirting-2.jpg" alt="Cressida skirting in a walnut finish">
             <img data-g data-src="images/laminates/cressida-skirting-3.jpg" alt="Cressida skirting in mustard">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Cressida Skirting</h3>
@@ -707,16 +828,17 @@ section[id]{scroll-margin-top:132px}
             <li>Section <b>95×11 mm</b></li>
             <li>Finishes <b>31</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Cressida Skirting">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-cressida-skirting.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Cressida Skirting">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-cressida-skirting.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="hdhmr-designer-panels" data-short="HDHMR Designer Panels">
         <div class="pcard-media">
           <span class="pcard-tag">Wall Panel</span>
           <img src="images/laminates/hdhmr-designer-panels-1.jpg" alt="HDHMR designer panels lining a bedroom wall" loading="lazy" data-g>
             <img data-g data-src="images/laminates/hdhmr-designer-panels-2.jpg" alt="HDHMR designer panels in a green dining room">
             <img data-g data-src="images/laminates/hdhmr-designer-panels-3.jpg" alt="HDHMR designer panels in a bedroom">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>HDHMR Designer Panels</h3>
@@ -727,16 +849,17 @@ section[id]{scroll-margin-top:132px}
             <li>Panel size <b>3000×130 mm</b></li>
             <li>Finishes <b>18</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="HDHMR Designer Panels">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-hdhmr-designer-panels.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="HDHMR Designer Panels">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-hdhmr-designer-panels.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="versaflute" data-short="VersaFlute">
         <div class="pcard-media">
           <span class="pcard-tag">Fluted Panel</span>
           <img src="images/laminates/versaflute-1.jpg" alt="VersaFlute fluted panels on a full-height wall" loading="lazy" data-g>
             <img data-g data-src="images/laminates/versaflute-2.jpg" alt="VersaFlute slatted ceiling running out to a covered terrace">
             <img data-g data-src="images/laminates/versaflute-3.jpg" alt="VersaFlute panels lining an exterior soffit">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>VersaFlute</h3>
@@ -747,16 +870,17 @@ section[id]{scroll-margin-top:132px}
             <li>Length <b>Up to 2950 mm</b></li>
             <li>Rated <b>Water &amp; termite proof</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="VersaFlute">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-versaflute.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="VersaFlute">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-versaflute.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="spc-wall-cladding" data-short="SPC Wall Cladding">
         <div class="pcard-media">
           <span class="pcard-tag">Wall Cladding</span>
           <img src="images/laminates/spc-wall-cladding-1.jpg" alt="SPC wall cladding in a pale travertine finish behind a living room sofa" loading="lazy" data-g>
             <img data-g data-src="images/laminates/spc-wall-cladding-2.jpg" alt="SPC wall cladding in a terrazzo pattern in a dining room">
             <img data-g data-src="images/laminates/spc-wall-cladding-3.jpg" alt="Book-matched SPC panels along a staircase wall">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>SPC Wall Cladding</h3>
@@ -767,16 +891,17 @@ section[id]{scroll-margin-top:132px}
             <li>Finishes <b>30, in 3 collections</b></li>
             <li>Water <b>100% waterproof</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="SPC Wall Cladding">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-spc-wall-cladding.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="SPC Wall Cladding">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-spc-wall-cladding.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="fluted-panels-hdf-mdf" data-short="Fluted Panels HDF &amp; MDF">
         <div class="pcard-media">
           <span class="pcard-tag">Fluted Panel</span>
           <img src="images/laminates/fluted-panels-hdf-mdf-1.jpg" alt="Teal HDF fluted panels on a living room feature wall" loading="lazy" data-g>
             <img data-g data-src="images/laminates/fluted-panels-hdf-mdf-2.jpg" alt="Terracotta MDF fluted panels on a double-height living room wall">
             <img data-g data-src="images/laminates/fluted-panels-hdf-mdf-3.jpg" alt="Blush MDF fluted panels lining a home study">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Fluted Panels HDF &amp; MDF</h3>
@@ -787,16 +912,17 @@ section[id]{scroll-margin-top:132px}
             <li>Sheet <b>8×4 ft · 10×4 ft in HDF</b></li>
             <li>Use <b>Walls &amp; ceilings</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Fluted Panels HDF &amp; MDF">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-fluted-panels-hdf-mdf.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Fluted Panels HDF &amp; MDF">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-fluted-panels-hdf-mdf.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="hdhmr-flexible-fluted" data-short="HDHMR Flexible Fluted">
         <div class="pcard-media">
           <span class="pcard-tag">Flexible Panel</span>
           <img src="images/laminates/hdhmr-flexible-fluted-1.jpg" alt="Curved reception counter wrapped in flexible fluted panels" loading="lazy" data-g>
             <img data-g data-src="images/laminates/hdhmr-flexible-fluted-2.jpg" alt="Flexible fluted panel on a curved sideboard front">
             <img data-g data-src="images/laminates/hdhmr-flexible-fluted-3.jpg" alt="Oval bar island wrapped in green flexible fluted panels">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>HDHMR Flexible Fluted</h3>
@@ -807,16 +933,17 @@ section[id]{scroll-margin-top:132px}
             <li>Sheet <b>8×2 ft · 10×2 ft</b></li>
             <li>Finish <b>Paint-ready</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="HDHMR Flexible Fluted">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-hdhmr-flexible-fluted.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="HDHMR Flexible Fluted">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-hdhmr-flexible-fluted.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="gm-series-louvres" data-short="GM Series Louvres">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre</span>
           <img src="images/laminates/gm-series-louvres-1.jpg" alt="GM Series fabric-texture louvre panels behind a living room sofa" loading="lazy" data-g>
             <img data-g data-src="images/laminates/gm-series-louvres-2.jpg" alt="GM Series louvre panels on a bedroom wall">
             <img data-g data-src="images/laminates/gm-series-louvres-3.jpg" alt="Close-up of a hessian-texture GM Series panel">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>GM Series Louvres</h3>
@@ -827,16 +954,17 @@ section[id]{scroll-margin-top:132px}
             <li>Box <b>8 panels · approx. 80 sq ft</b></li>
             <li>Use <b>Interior feature walls</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="GM Series Louvres">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-gm-series-louvres.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="GM Series Louvres">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-gm-series-louvres.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="wpc-wall-boards" data-short="WPC Wall Boards">
         <div class="pcard-media">
           <span class="pcard-tag">Wall Board</span>
           <img src="images/laminates/wpc-wall-boards-1.jpg" alt="WPC wall boards in Weathered Oak behind a living room seating area" loading="lazy" data-g>
             <img data-g data-src="images/laminates/wpc-wall-boards-2.jpg" alt="WPC wall boards in Dark Walnut along an entrance wall">
             <img data-g data-src="images/laminates/wpc-wall-boards-3.jpg" alt="Pale WPC wall boards in a dining room">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>WPC Wall Boards</h3>
@@ -847,16 +975,17 @@ section[id]{scroll-margin-top:132px}
             <li>Length <b>2900 mm</b></li>
             <li>Rated <b>Moisture &amp; termite proof</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="WPC Wall Boards">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-wpc-wall-boards.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="WPC Wall Boards">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-wpc-wall-boards.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="pqr-premium-wall-panels" data-short="PQR Premium Wall Panels">
         <div class="pcard-media">
           <span class="pcard-tag">Wall Panel</span>
           <img src="images/laminates/pqr-wall-panels-1.jpg" alt="PQR wall panels in a wood finish behind an armchair" loading="lazy" data-g>
             <img data-g data-src="images/laminates/pqr-wall-panels-2.jpg" alt="PQR wall panels in Forest Slate behind a living room sofa">
             <img data-g data-src="images/laminates/pqr-wall-panels-3.jpg" alt="Three PQR panel widths mixed on one wall">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>PQR Premium Wall Panels</h3>
@@ -867,7 +996,7 @@ section[id]{scroll-margin-top:132px}
             <li>Length <b>2900 mm</b></li>
             <li>Rated <b>Fire retardant</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="PQR Premium Wall Panels">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-pqr-wall-panels.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="PQR Premium Wall Panels">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-pqr-wall-panels.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
@@ -1102,6 +1231,39 @@ section[id]{scroll-margin-top:132px}
   </div>
 </footer>
 
+<!-- ===== MOBILE CONTACT BAR ===== -->
+<nav class="mbar" aria-label="Contact Thinkwood">
+  <a class="m-call" href="tel:+919830020010"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call</a>
+  <a class="m-wa" href="https://wa.me/919830020010?text=Hi%20Thinkwood%2C%20I%27m%20looking%20at%20laminates%2C%20louvres%20and%20panels." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg>WhatsApp</a>
+  <a class="m-rate" href="#quote">Get Rates</a>
+</nav>
+
+<!-- ===== PRODUCT FULL VIEW ===== -->
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+  <div class="qv-box">
+    <div class="qv-gal">
+      <div class="qv-track" id="qvTrack"></div>
+      <button class="qv-arrow qv-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
+      <button class="qv-arrow qv-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
+      <span class="qv-count" id="qvCount"></span>
+      <button class="qv-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="qv-info">
+      <p class="sec-tag" id="qvTag"></p>
+      <h2 id="qvTitle"></h2>
+      <div class="qv-thumbs" id="qvThumbs"></div>
+      <p class="qv-desc" id="qvDesc"></p>
+      <ul class="specs" id="qvSpecs"></ul>
+      <div class="qv-sw" id="qvSw"></div>
+      <div class="qv-acts">
+        <a class="qv-wa" id="qvWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg><span>Ask on WhatsApp</span></a>
+        <button class="btn-secondary btn-sm" id="qvRate" type="button">Get Rate</button>
+        <a class="dl-link" id="qvCat" href="#" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <a class="wa-fab" href="https://wa.me/919830020010?text=Hi%20Thinkwood%2C%20I%27m%20looking%20at%20laminates%2C%20louvres%20and%20panels." aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg>
 </a>
@@ -1236,6 +1398,120 @@ document.querySelectorAll('.ask').forEach(function(btn){
       players.forEach(function(p){ p.on(true); });
     }
   })();
+</script>
+<script>
+/* ===== immersive layer: product strip, deep links, full view ===== */
+(function(){
+  var root=document.documentElement, tb=document.querySelector('.topbar')||document.getElementById('navbar');
+  var cards=[].slice.call(document.querySelectorAll('article.pcard[id],article.coll[id]'));
+  var strips=[].slice.call(document.querySelectorAll('.jump'));
+  function sizes(){ root.style.setProperty('--tbh',tb.offsetHeight+'px'); root.style.setProperty('--jh',(strips[0]?strips[0].offsetHeight:0)+'px'); }
+  sizes(); addEventListener('resize',sizes);
+  var links={};
+  strips.forEach(function(j){
+    var box=j.querySelector('.jump-in'), sec=j.closest('section');
+    [].forEach.call(sec.querySelectorAll('article.pcard[id],article.coll[id]'),function(c){
+      var first=c.querySelector('img[data-g]');
+      var a=document.createElement('a'); a.href='#'+c.id;
+      var im=document.createElement('img'); im.src=first?(first.getAttribute('src')||first.dataset.src):''; im.alt=''; im.loading='lazy';
+      var sp=document.createElement('span'); sp.textContent=c.dataset.short;
+      a.appendChild(im); a.appendChild(sp); box.appendChild(a); links[c.id]=a;
+      a.addEventListener('click',function(e){ e.preventDefault(); goTo(c); history.replaceState(history.state,'','#'+c.id); });
+    });
+  });
+  function mark(id,now){
+    var a=links[id]; if(!a) return; var box=a.parentNode;
+    [].forEach.call(box.children,function(x){ x.classList.toggle('is-on',x===a); });
+    box.scrollTo({left:a.offsetLeft-box.clientWidth/2+a.offsetWidth/2,behavior:now?'auto':'smooth'});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); },{rootMargin:'-45% 0px -50% 0px'});
+    cards.forEach(function(c){ io.observe(c); });
+  }
+  function jumpNow(c){
+    var m=parseFloat(getComputedStyle(c).scrollMarginTop)||0, prev=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    window.scrollTo(0, c.getBoundingClientRect().top+window.pageYOffset-m);
+    root.style.scrollBehavior=prev;
+  }
+  function goTo(c,smooth){
+    if(c.hidden){ var all=document.querySelector('.chip[data-filter="all"]'); if(all) all.click(); }
+    cards.forEach(function(x){ if(smooth===false) x.style.transition='none'; x.classList.add('in'); });
+    if(smooth===false) requestAnimationFrame(function(){ cards.forEach(function(x){ x.style.transition=''; }); });
+    mark(c.id,smooth===false);
+    sizes();
+    if(smooth===false) jumpNow(c); else c.scrollIntoView({behavior:'smooth',block:'start'});
+    c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+  }
+  /* ad links like page.html#product land on that product */
+  var h=location.hash.slice(1), target=h&&document.getElementById(h);
+  if(target&&cards.indexOf(target)>-1){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    setTimeout(function(){ goTo(target,false); },60);
+    function recheck(){ var want=parseFloat(getComputedStyle(target).scrollMarginTop)||0; if(Math.abs(target.getBoundingClientRect().top-want)>30) jumpNow(target); }
+    addEventListener('load',recheck); if(document.fonts) document.fonts.ready.then(recheck);
+  }
+
+  /* full view */
+  var qv=document.getElementById('qv'), track=document.getElementById('qvTrack'), thumbs=document.getElementById('qvThumbs');
+  var count=document.getElementById('qvCount'), cur=null, n=0;
+  var pageTag=(document.querySelector('.hero .sec-tag')||{textContent:''}).textContent;
+  function idx(){ return Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); }
+  function upd(){ var k=idx(); count.textContent=(k+1)+' / '+n; [].forEach.call(thumbs.children,function(b,j){ b.classList.toggle('is-on',j===k); }); }
+  function go(k){ k=(k+n)%n; track.scrollTo({left:k*track.clientWidth,behavior:'smooth'}); }
+  function txt(c,sel){ var e=c.querySelector(sel); return e?e.textContent.trim():''; }
+  function open(c){
+    cur=c; track.innerHTML=''; thumbs.innerHTML='';
+    var imgs=[].slice.call(c.querySelectorAll('img[data-g]')); n=imgs.length;
+    imgs.forEach(function(im,k){
+      var src=im.getAttribute('src')||im.dataset.src;
+      var big=document.createElement('img'); big.src=src; big.alt=im.alt; track.appendChild(big);
+      var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Photo '+(k+1));
+      var t=document.createElement('img'); t.src=src; t.alt=''; b.appendChild(t);
+      b.addEventListener('click',function(){ go(k); }); thumbs.appendChild(b);
+    });
+    qv.querySelector('.qv-count').style.display=n>1?'':'none';
+    [].forEach.call(qv.querySelectorAll('.qv-arrow'),function(a){ a.style.visibility=n>1?'':'hidden'; });
+    document.getElementById('qvTag').textContent=txt(c,'.pcard-tag')||txt(c,'.coll-brand')||pageTag;
+    document.getElementById('qvTitle').textContent=txt(c,'h3');
+    document.getElementById('qvDesc').textContent=txt(c,'.pcard-body > p')||txt(c,'.coll-inner > p:not(.consent):not(.sw-title)');
+    var sp=c.querySelector('.specs'); document.getElementById('qvSpecs').innerHTML=sp?sp.innerHTML:'';
+    var sw=c.querySelector('.swatches'); document.getElementById('qvSw').innerHTML=sw?sw.innerHTML:'';
+    var ask=c.querySelector('.ask'), mat=ask?ask.dataset.material:txt(c,'h3');
+    var wa=document.getElementById('qvWa');
+    wa.href='https://wa.me/919830020010?text='+encodeURIComponent("Hi Thinkwood, I'd like the rate and a sample for "+mat+".");
+    wa.querySelector('span').textContent='Ask about '+c.dataset.short;
+    var dl=c.querySelector('.dl-link'), cat=document.getElementById('qvCat');
+    cat.style.display=dl?'':'none'; if(dl) cat.href=dl.getAttribute('href');
+    document.getElementById('qvRate').style.display=ask?'':'none';
+    qv.hidden=false; document.body.classList.add('qv-lock');
+    requestAnimationFrame(function(){ qv.classList.add('open'); track.scrollLeft=0; upd(); });
+    history.pushState({qv:1},'');
+    qv.querySelector('.qv-close').focus({preventScroll:true});
+  }
+  function close(fromPop){
+    if(qv.hidden) return;
+    qv.classList.remove('open'); document.body.classList.remove('qv-lock');
+    setTimeout(function(){ qv.hidden=true; },260);
+    if(!fromPop&&history.state&&history.state.qv) history.back();
+  }
+  track.addEventListener('scroll',function(){ window.requestAnimationFrame(upd); },{passive:true});
+  qv.querySelector('.qv-prev').addEventListener('click',function(){ go(idx()-1); });
+  qv.querySelector('.qv-next').addEventListener('click',function(){ go(idx()+1); });
+  qv.querySelector('.qv-close').addEventListener('click',function(){ close(); });
+  qv.addEventListener('click',function(e){ if(e.target===qv) close(); });
+  addEventListener('keydown',function(e){
+    if(qv.hidden) return;
+    if(e.key==='Escape') close(); else if(e.key==='ArrowRight') go(idx()+1); else if(e.key==='ArrowLeft') go(idx()-1);
+  });
+  addEventListener('popstate',function(){ close(true); });
+  document.getElementById('qvRate').addEventListener('click',function(){ var c=cur; close(); setTimeout(function(){ var a=c.querySelector('.ask'); if(a) a.click(); },300); });
+  cards.forEach(function(c){
+    var v=c.querySelector('.view'); if(v) v.addEventListener('click',function(){ open(c); });
+    c.querySelector('h3').addEventListener('click',function(){ open(c); });
+    var z=c.querySelector('.pcard-zoom'); if(z) z.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(c); });
+  });
+})();
 </script>
 </body>
 </html>

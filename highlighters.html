@@ -63,9 +63,12 @@
 <meta name="twitter:image" content="https://thinkwood.in/images/og-cover.jpg">
 <meta name="twitter:image:alt" content="The Thinkwood Decorative Woods experience centre in Kolkata, with cladding, laminate and louvre samples on display">
 <meta name="theme-color" content="#FAFAF6">
-<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
-<link rel="icon" type="image/png" sizes="180x180" href="favicon.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=3">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -401,6 +404,108 @@ section[id]{scroll-margin-top:132px}
 .gnav:hover{background:#fff}
 @media (hover:none){.gnav{opacity:.82}}
 @media (max-width:620px){.gnav{width:34px;height:34px}}
+/* ===== immersive layer: product strip, full view, mobile contact bar ===== */
+.jump{position:sticky;top:var(--tbh,96px);z-index:50;background:rgba(245,239,228,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(var(--gut)*-1) 1.4rem;padding:.65rem var(--gut) .55rem}
+.jump-in{display:flex;gap:.8rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jump-in::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:72px;text-decoration:none}
+.jump img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--cream);box-shadow:0 0 0 1px var(--rule);transition:box-shadow .2s}
+.jump span{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;color:var(--oak)}
+.jump a.is-on img{box-shadow:0 0 0 2px var(--oak)}
+.jump a.is-on span{color:var(--bark);font-weight:500}
+.pcard,.coll{scroll-margin-top:calc(var(--tbh,96px) + var(--jh,100px) + 14px)}
+.pcard.reveal,.coll.reveal{transform:none;transition:opacity .7s var(--ease)}
+.pcard.flash,.coll.flash{animation:cardflash 2.4s var(--ease)}
+@keyframes cardflash{0%,55%{box-shadow:0 0 0 3px var(--sand)}100%{box-shadow:0 0 0 0 rgba(201,169,122,0)}}
+.pcard h3,.coll h3{cursor:pointer}
+.jump span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.qv-sw{margin-top:1rem}
+.qv-sw .sw-list{max-height:none}
+.pcard-zoom{position:absolute;top:.6rem;right:.6rem;z-index:8;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--bark);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px rgba(46,31,15,.22)}
+.pcard-zoom svg{position:static;width:17px;height:17px;fill:currentColor}
+.pcard-foot .view{padding:.6rem 1.1rem}
+
+.qv[hidden]{display:none}
+.qv{position:fixed;inset:0;z-index:120;background:rgba(20,12,4,.62);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+.qv.open{opacity:1}
+.qv-box{background:var(--light);width:min(1040px,94vw);height:min(640px,90vh);display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;transform:translateY(18px);transition:transform .35s var(--ease)}
+.qv.open .qv-box{transform:none}
+.qv-gal{position:relative;background:#1a1206;min-height:0}
+.qv-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qv-track::-webkit-scrollbar{display:none}
+.qv-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.qv-count{position:absolute;left:.9rem;bottom:.9rem;font-size:.66rem;letter-spacing:.18em;color:#fff;background:rgba(0,0,0,.45);padding:.3rem .65rem}
+.qv-close{position:absolute;top:.8rem;right:.8rem;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--bark);font-size:1.6rem;line-height:1;cursor:pointer}
+.qv-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer}
+.qv-arrow svg{width:16px;height:16px;fill:var(--bark)}
+.qv-prev{left:.8rem}.qv-next{right:.8rem}.qv-next svg{transform:rotate(180deg)}
+.qv-info{padding:2.2rem 2.2rem 1.6rem;overflow-y:auto;display:flex;flex-direction:column}
+.qv-info .sec-tag{margin-bottom:.8rem}
+.qv-info h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.qv-thumbs{display:flex;gap:.5rem;margin:1.1rem 0 .2rem}
+.qv-thumbs button{width:58px;height:44px;padding:0;border:0;cursor:pointer;opacity:.55;outline:1px solid var(--rule);transition:opacity .2s}
+.qv-thumbs button.is-on{opacity:1;outline:2px solid var(--oak)}
+.qv-thumbs img{width:100%;height:100%;object-fit:cover}
+.qv-desc{margin:.9rem 0 0;font-size:.9rem;line-height:1.8;color:rgba(46,31,15,.7)}
+.qv-info .specs{margin:1.1rem 0 0}
+.qv-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:1.4rem}
+.qv-wa{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;flex:1 1 100%;min-height:48px;background:#25D366;color:#fff;text-decoration:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.qv-wa svg{width:21px;height:21px;fill:#fff;flex:0 0 21px}
+.qv-wa:hover{background:#1EBE5B}
+.qv-acts .btn-sm,.qv-acts .dl-link{flex:1;justify-content:center;min-height:44px}
+body.qv-lock{overflow:hidden}
+
+.mbar{display:none}
+@media (max-width:900px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:rgba(250,250,246,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--rule)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--oak);color:var(--oak);font-weight:400}
+  .mbar svg{width:17px;height:17px;fill:currentColor}
+  .mbar .m-wa svg{width:20px;height:20px}
+  .mbar .m-wa{background:#25D366;border-color:#25D366;color:#fff}
+  .mbar .m-rate{background:var(--bark);border-color:var(--bark);color:var(--cream)}
+  .wa-fab{display:none}
+  body{padding-bottom:66px}
+}
+@media (max-width:760px){
+  .qv{align-items:stretch}
+  .qv-box{width:100%;height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .qv-gal{height:54vh}
+  .qv-arrow{display:none}
+  .qv-info{padding:1.3rem var(--gut) 0}
+  .qv-thumbs{display:none}
+  .qv-acts{position:sticky;bottom:0;background:var(--light);margin:0 calc(var(--gut)*-1);padding:.7rem var(--gut) calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+}
+@media (max-width:620px){
+  /* photo first on phones */
+  .hero{padding:0 0 1.6rem}
+  .hero-grid{gap:1.3rem}
+  .hero-shot{order:-1;margin:0 calc(var(--gut)*-1)!important;padding:0;border:0;position:relative}
+  .hero-shot img{height:min(48vh,420px)!important;min-height:250px}
+  .hero-shot figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:1.6rem var(--gut) .7rem;border:0;color:var(--cream);font-size:.58rem;background:linear-gradient(to top,rgba(26,14,5,.8),transparent)}
+  .hero .sec-tag{margin-bottom:.7rem}
+  .hero h1{font-size:2.25rem}
+  .hero .lede,.hero-btns{display:none}
+  .hero-facts{margin-top:1rem;padding-top:.8rem;gap:.25rem 1.2rem;font-size:.64rem}
+  [data-products]{padding-top:1.8rem}
+  [data-products] .sec-head{margin-bottom:1rem}
+  [data-products] .sec-head .lede{display:none}
+  [data-products] h2{font-size:1.9rem}
+  .jump{margin-bottom:1rem}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut)*-1) 1.1rem;padding:0 var(--gut)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:.45rem .9rem}
+  .grid{gap:1rem}
+  .pcard-body{padding:1rem 1.05rem 1.05rem}
+  .pcard-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.35rem;font-size:.88rem}
+  .pcard .specs,.coll .specs,.coll .consent{display:none}
+  .coll{padding:1.1rem 1.05rem 1.1rem}
+  .coll-inner>p:not(.consent):not(.sw-title){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem}
+  .coll-foot{gap:.45rem}
+  .coll-foot>*{padding-left:.3rem;padding-right:.3rem;letter-spacing:.06em;white-space:nowrap}
+  .pcard-foot{margin-top:.9rem;gap:.45rem}
+  .pcard-foot>*{padding-left:.4rem;padding-right:.4rem;letter-spacing:.1em;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.pcard.flash{animation:none;box-shadow:0 0 0 3px var(--sand)}}
 </style>
 </head>
 <body>
@@ -455,14 +560,14 @@ section[id]{scroll-margin-top:132px}
     </div>
 
     <figure class="detail hero-shot" style="margin:0">
-      <img src="images/highlights/hero-highlights.jpg" alt="Close-up detail of flexible clay cladding texture on a curved wall">
+      <img fetchpriority="high" src="images/highlights/hero-highlights.jpg" alt="Close-up detail of flexible clay cladding texture on a curved wall">
       <figcaption>Flexible Clay Cladding — bent around a column</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ===== MATERIALS ===== -->
-<section class="sec sec--cream" id="materials">
+<section class="sec sec--cream" id="materials" data-products>
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="sec-tag">01 — The Range</p>
@@ -472,14 +577,18 @@ section[id]{scroll-margin-top:132px}
         physical sample before you commit.</p>
     </div>
 
+    <nav class="jump" aria-label="Jump to a product"><div class="jump-in"></div></nav>
+
+
     <div class="grid" id="cardGrid">
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="flexible-clay-cladding" data-short="Flexible Clay Cladding">
         <div class="pcard-media">
           <span class="pcard-tag">Flexible Clay</span>
           <img src="images/highlights/card-flexible-clay-cladding.jpg" alt="Flexible clay cladding texture close-up" loading="lazy" data-g>
             <img data-g data-src="images/highlights/card-flexible-clay-cladding-2.jpg" alt="Flexible clay cladding on a living room feature wall">
             <img data-g data-src="images/highlights/card-flexible-clay-cladding-3.jpg" alt="Flexible clay cladding in a hotel lounge">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Flexible Clay Cladding</h3>
@@ -493,16 +602,17 @@ section[id]{scroll-margin-top:132px}
             <li>Textures <b>24, in 5 colourways</b></li>
             <li>Fire rating <b>Class A2</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Flexible Clay Cladding">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-flexible-clay-cladding.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Flexible Clay Cladding">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-flexible-clay-cladding.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="stone-veneer" data-short="Stone Veneer">
         <div class="pcard-media">
           <span class="pcard-tag">Stone Veneer</span>
           <img src="images/highlights/card-stone-veneer.jpg" alt="Real stone veneer texture close-up" loading="lazy" data-g>
             <img data-g data-src="images/highlights/card-stone-veneer-2.jpg" alt="Stone veneer on a living room wall">
             <img data-g data-src="images/highlights/card-stone-veneer-3.jpg" alt="Stone veneer on a dark feature wall">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Stone Veneer</h3>
@@ -517,16 +627,17 @@ section[id]{scroll-margin-top:132px}
             <li>Faces <b>59, across 6 series</b></li>
             <li>Sheet sizes <b>4 formats</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Stone Veneer">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-stone-veneer.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Stone Veneer">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-stone-veneer.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="ubuntu-laminates" data-short="Ubuntu Laminates">
         <div class="pcard-media">
           <span class="pcard-tag">Ubuntu Laminates</span>
           <img src="images/highlights/card-ubuntu-laminates.jpg" alt="Ubuntu laminate African motif texture close-up" loading="lazy" data-g>
             <img data-g data-src="images/highlights/card-ubuntu-laminates-2.jpg" alt="Ubuntu laminate panelling at a reception desk">
             <img data-g data-src="images/highlights/card-ubuntu-laminates-3.jpg" alt="Ubuntu laminate panelling in a hotel lounge">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Ubuntu Laminates</h3>
@@ -540,16 +651,17 @@ section[id]{scroll-margin-top:132px}
             <li>Designs <b>17 motifs</b></li>
             <li>Supply <b>Rolled</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Ubuntu Laminates">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-ubuntu-laminates.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Ubuntu Laminates">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-ubuntu-laminates.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="flexi-clay" data-short="Flexi Clay">
         <div class="pcard-media">
           <span class="pcard-tag">Flexi Clay</span>
           <img src="images/highlights/card-flexi-clay-1.jpg" alt="Flexi Clay panel installed on a real balcony wall" loading="lazy" data-g>
             <img data-g data-src="images/highlights/card-flexi-clay-2.jpg" alt="Flexi Clay panelling behind a bed">
             <img data-g data-src="images/highlights/card-flexi-clay-3.jpg" alt="Flexi Clay sheet behind a television unit">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Flexi Clay</h3>
@@ -563,16 +675,17 @@ section[id]{scroll-margin-top:132px}
             <li>Fire rating <b>Class A2</b></li>
             <li>Use <b>Interior + exterior</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Flexi Clay">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-flexi-clay.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Flexi Clay">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-flexi-clay.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="ecoclad" data-short="EcoClad">
         <div class="pcard-media">
           <span class="pcard-tag">EcoClad</span>
           <img src="images/highlights/card-ecoclad.jpg" alt="EcoClad brick, stone, marble and earth finishes side by side" loading="lazy" data-g>
             <img data-g data-src="images/highlights/card-ecoclad-2.jpg" alt="EcoClad Classic Brick in red tones">
             <img data-g data-src="images/highlights/card-ecoclad-3.jpg" alt="EcoClad stacked-stone texture in grey">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>EcoClad</h3>
@@ -587,16 +700,17 @@ section[id]{scroll-margin-top:132px}
             <li>Sheet size <b>Up to 1200 × 600 mm</b></li>
             <li>Use <b>Exterior + interior</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="EcoClad">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-ecoclad.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="EcoClad">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-ecoclad.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
-      <article class="pcard reveal">
+      <article class="pcard reveal" id="tivora" data-short="Tivora">
         <div class="pcard-media">
           <span class="pcard-tag">Tivora</span>
           <img src="images/highlights/card-tivora.jpg" alt="Tivora textured sheets in a full-height run beside a living room" loading="lazy" data-g>
             <img data-g data-src="images/highlights/card-tivora-2.jpg" alt="Tivora in Cosmic Latte across a wall with a television">
             <img data-g data-src="images/highlights/card-tivora-3.jpg" alt="Tivora in Champagne around a lit lounge wall niche">
+          <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Tivora</h3>
@@ -610,7 +724,7 @@ section[id]{scroll-margin-top:132px}
             <li>Textures <b>27</b></li>
             <li>Resists <b>Water, termite, fire</b></li>
           </ul>
-          <div class="pcard-foot"><button class="btn-secondary btn-sm ask" data-material="Tivora">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-tivora.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
+          <div class="pcard-foot"><button class="btn-primary btn-sm view" type="button">View</button><button class="btn-secondary btn-sm ask" data-material="Tivora">Get Rate</button><a class="dl-link" href="catalogues/thinkwood-tivora.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a></div>
         </div>
       </article>
 
@@ -823,6 +937,39 @@ section[id]{scroll-margin-top:132px}
   </div>
 </footer>
 
+<!-- ===== MOBILE CONTACT BAR ===== -->
+<nav class="mbar" aria-label="Contact Thinkwood">
+  <a class="m-call" href="tel:+919830020010"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call</a>
+  <a class="m-wa" href="https://wa.me/919830020010?text=Hi%20Thinkwood%2C%20I%27m%20looking%20at%20Flexible%20Clay%20Cladding%2C%20Stone%20Veneer%20or%20Ubuntu%20Laminates." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg>WhatsApp</a>
+  <a class="m-rate" href="#quote">Get Rates</a>
+</nav>
+
+<!-- ===== PRODUCT FULL VIEW ===== -->
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+  <div class="qv-box">
+    <div class="qv-gal">
+      <div class="qv-track" id="qvTrack"></div>
+      <button class="qv-arrow qv-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
+      <button class="qv-arrow qv-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
+      <span class="qv-count" id="qvCount"></span>
+      <button class="qv-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="qv-info">
+      <p class="sec-tag" id="qvTag"></p>
+      <h2 id="qvTitle"></h2>
+      <div class="qv-thumbs" id="qvThumbs"></div>
+      <p class="qv-desc" id="qvDesc"></p>
+      <ul class="specs" id="qvSpecs"></ul>
+      <div class="qv-sw" id="qvSw"></div>
+      <div class="qv-acts">
+        <a class="qv-wa" id="qvWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg><span>Ask on WhatsApp</span></a>
+        <button class="btn-secondary btn-sm" id="qvRate" type="button">Get Rate</button>
+        <a class="dl-link" id="qvCat" href="#" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Catalogue</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <a class="wa-fab" href="https://wa.me/919830020010?text=Hi%20Thinkwood%2C%20I%27m%20looking%20at%20Flexible%20Clay%20Cladding%2C%20Stone%20Veneer%20or%20Ubuntu%20Laminates." aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg>
 </a>
@@ -955,6 +1102,120 @@ document.querySelectorAll('.ask').forEach(function(btn){
       players.forEach(function(p){ p.on(true); });
     }
   })();
+</script>
+<script>
+/* ===== immersive layer: product strip, deep links, full view ===== */
+(function(){
+  var root=document.documentElement, tb=document.querySelector('.topbar')||document.getElementById('navbar');
+  var cards=[].slice.call(document.querySelectorAll('article.pcard[id],article.coll[id]'));
+  var strips=[].slice.call(document.querySelectorAll('.jump'));
+  function sizes(){ root.style.setProperty('--tbh',tb.offsetHeight+'px'); root.style.setProperty('--jh',(strips[0]?strips[0].offsetHeight:0)+'px'); }
+  sizes(); addEventListener('resize',sizes);
+  var links={};
+  strips.forEach(function(j){
+    var box=j.querySelector('.jump-in'), sec=j.closest('section');
+    [].forEach.call(sec.querySelectorAll('article.pcard[id],article.coll[id]'),function(c){
+      var first=c.querySelector('img[data-g]');
+      var a=document.createElement('a'); a.href='#'+c.id;
+      var im=document.createElement('img'); im.src=first?(first.getAttribute('src')||first.dataset.src):''; im.alt=''; im.loading='lazy';
+      var sp=document.createElement('span'); sp.textContent=c.dataset.short;
+      a.appendChild(im); a.appendChild(sp); box.appendChild(a); links[c.id]=a;
+      a.addEventListener('click',function(e){ e.preventDefault(); goTo(c); history.replaceState(history.state,'','#'+c.id); });
+    });
+  });
+  function mark(id,now){
+    var a=links[id]; if(!a) return; var box=a.parentNode;
+    [].forEach.call(box.children,function(x){ x.classList.toggle('is-on',x===a); });
+    box.scrollTo({left:a.offsetLeft-box.clientWidth/2+a.offsetWidth/2,behavior:now?'auto':'smooth'});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); },{rootMargin:'-45% 0px -50% 0px'});
+    cards.forEach(function(c){ io.observe(c); });
+  }
+  function jumpNow(c){
+    var m=parseFloat(getComputedStyle(c).scrollMarginTop)||0, prev=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    window.scrollTo(0, c.getBoundingClientRect().top+window.pageYOffset-m);
+    root.style.scrollBehavior=prev;
+  }
+  function goTo(c,smooth){
+    if(c.hidden){ var all=document.querySelector('.chip[data-filter="all"]'); if(all) all.click(); }
+    cards.forEach(function(x){ if(smooth===false) x.style.transition='none'; x.classList.add('in'); });
+    if(smooth===false) requestAnimationFrame(function(){ cards.forEach(function(x){ x.style.transition=''; }); });
+    mark(c.id,smooth===false);
+    sizes();
+    if(smooth===false) jumpNow(c); else c.scrollIntoView({behavior:'smooth',block:'start'});
+    c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+  }
+  /* ad links like page.html#product land on that product */
+  var h=location.hash.slice(1), target=h&&document.getElementById(h);
+  if(target&&cards.indexOf(target)>-1){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    setTimeout(function(){ goTo(target,false); },60);
+    function recheck(){ var want=parseFloat(getComputedStyle(target).scrollMarginTop)||0; if(Math.abs(target.getBoundingClientRect().top-want)>30) jumpNow(target); }
+    addEventListener('load',recheck); if(document.fonts) document.fonts.ready.then(recheck);
+  }
+
+  /* full view */
+  var qv=document.getElementById('qv'), track=document.getElementById('qvTrack'), thumbs=document.getElementById('qvThumbs');
+  var count=document.getElementById('qvCount'), cur=null, n=0;
+  var pageTag=(document.querySelector('.hero .sec-tag')||{textContent:''}).textContent;
+  function idx(){ return Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); }
+  function upd(){ var k=idx(); count.textContent=(k+1)+' / '+n; [].forEach.call(thumbs.children,function(b,j){ b.classList.toggle('is-on',j===k); }); }
+  function go(k){ k=(k+n)%n; track.scrollTo({left:k*track.clientWidth,behavior:'smooth'}); }
+  function txt(c,sel){ var e=c.querySelector(sel); return e?e.textContent.trim():''; }
+  function open(c){
+    cur=c; track.innerHTML=''; thumbs.innerHTML='';
+    var imgs=[].slice.call(c.querySelectorAll('img[data-g]')); n=imgs.length;
+    imgs.forEach(function(im,k){
+      var src=im.getAttribute('src')||im.dataset.src;
+      var big=document.createElement('img'); big.src=src; big.alt=im.alt; track.appendChild(big);
+      var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Photo '+(k+1));
+      var t=document.createElement('img'); t.src=src; t.alt=''; b.appendChild(t);
+      b.addEventListener('click',function(){ go(k); }); thumbs.appendChild(b);
+    });
+    qv.querySelector('.qv-count').style.display=n>1?'':'none';
+    [].forEach.call(qv.querySelectorAll('.qv-arrow'),function(a){ a.style.visibility=n>1?'':'hidden'; });
+    document.getElementById('qvTag').textContent=txt(c,'.pcard-tag')||txt(c,'.coll-brand')||pageTag;
+    document.getElementById('qvTitle').textContent=txt(c,'h3');
+    document.getElementById('qvDesc').textContent=txt(c,'.pcard-body > p')||txt(c,'.coll-inner > p:not(.consent):not(.sw-title)');
+    var sp=c.querySelector('.specs'); document.getElementById('qvSpecs').innerHTML=sp?sp.innerHTML:'';
+    var sw=c.querySelector('.swatches'); document.getElementById('qvSw').innerHTML=sw?sw.innerHTML:'';
+    var ask=c.querySelector('.ask'), mat=ask?ask.dataset.material:txt(c,'h3');
+    var wa=document.getElementById('qvWa');
+    wa.href='https://wa.me/919830020010?text='+encodeURIComponent("Hi Thinkwood, I'd like the rate and a sample for "+mat+".");
+    wa.querySelector('span').textContent='Ask about '+c.dataset.short;
+    var dl=c.querySelector('.dl-link'), cat=document.getElementById('qvCat');
+    cat.style.display=dl?'':'none'; if(dl) cat.href=dl.getAttribute('href');
+    document.getElementById('qvRate').style.display=ask?'':'none';
+    qv.hidden=false; document.body.classList.add('qv-lock');
+    requestAnimationFrame(function(){ qv.classList.add('open'); track.scrollLeft=0; upd(); });
+    history.pushState({qv:1},'');
+    qv.querySelector('.qv-close').focus({preventScroll:true});
+  }
+  function close(fromPop){
+    if(qv.hidden) return;
+    qv.classList.remove('open'); document.body.classList.remove('qv-lock');
+    setTimeout(function(){ qv.hidden=true; },260);
+    if(!fromPop&&history.state&&history.state.qv) history.back();
+  }
+  track.addEventListener('scroll',function(){ window.requestAnimationFrame(upd); },{passive:true});
+  qv.querySelector('.qv-prev').addEventListener('click',function(){ go(idx()-1); });
+  qv.querySelector('.qv-next').addEventListener('click',function(){ go(idx()+1); });
+  qv.querySelector('.qv-close').addEventListener('click',function(){ close(); });
+  qv.addEventListener('click',function(e){ if(e.target===qv) close(); });
+  addEventListener('keydown',function(e){
+    if(qv.hidden) return;
+    if(e.key==='Escape') close(); else if(e.key==='ArrowRight') go(idx()+1); else if(e.key==='ArrowLeft') go(idx()-1);
+  });
+  addEventListener('popstate',function(){ close(true); });
+  document.getElementById('qvRate').addEventListener('click',function(){ var c=cur; close(); setTimeout(function(){ var a=c.querySelector('.ask'); if(a) a.click(); },300); });
+  cards.forEach(function(c){
+    var v=c.querySelector('.view'); if(v) v.addEventListener('click',function(){ open(c); });
+    c.querySelector('h3').addEventListener('click',function(){ open(c); });
+    var z=c.querySelector('.pcard-zoom'); if(z) z.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(c); });
+  });
+})();
 </script>
 </body>
 </html>
