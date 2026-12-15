@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google tag (gtag.js) — Google Ads conversion tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18268101915"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18268101915');
+</script>
+<script>
+/* Counts enquiries as Google Ads conversions: phone taps, WhatsApp taps and enquiry-form sends. */
+(function(){
+  var CALL    = 'AW-18268101915/DAuGCOzK4p0dEJu69IZE';   /* Click to call */
+  var ENQUIRY = 'AW-18268101915/Op6yCO_K4p0dEJu69IZE';   /* WhatsApp tap or form sent */
+  function report(label){
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'conversion', { send_to: label, value: 1.0, currency: 'INR' });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a || !a.href) return;
+    if (a.href.indexOf('tel:') === 0) report(CALL);
+    else if (a.href.indexOf('wa.me') > -1 || a.href.indexOf('api.whatsapp.com') > -1) report(ENQUIRY);
+  }, true);
+  document.addEventListener('submit', function(e){
+    if (e.target && e.target.id === 'inquiry-form') report(ENQUIRY);
+  }, true);
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- THINKWOOD — ABOUT US PAGE (built from the cladding page's styles) -->
+
+<title>About Us | Thinkwood Decorative Woods</title>
+<meta name="description" content="Thinkwood supplies and installs cladding, decking, laminates, louvres, flooring and lift interiors. In the building materials trade since 2005, Thinkwood since 2019, with an Experience Centre near Exide.">
+<link rel="canonical" href="https://thinkwood.in/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Us | Thinkwood Decorative Woods">
+<meta property="og:description" content="Better materials, fitted perfectly. In the trade since 2005, with 2000+ projects delivered.">
+<meta property="og:url" content="https://thinkwood.in/about.html">
+<meta property="og:site_name" content="Thinkwood Decorative Woods">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://thinkwood.in/images/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://thinkwood.in/images/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Thinkwood Decorative Woods experience centre in Kolkata, with cladding, laminate and louvre samples on display">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thinkwood.in/images/og-cover.jpg">
+<meta name="twitter:image:alt" content="The Thinkwood Decorative Woods experience centre in Kolkata, with cladding, laminate and louvre samples on display">
+<meta name="theme-color" content="#FAFAF6">
+<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=3">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== tokens — identical to thinkwood.in ===== */
+:root{
+  --cream:#F5EFE4; --bark:#2E1F0F; --oak:#7A5630; --sand:#C9A97A;
+  --moss:#3D4A30; --light:#FAFAF6; --gold:#A67C3A; --offwhite:#F0EAE0;
+  --rule:rgba(122,86,48,0.18);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --gut:clamp(1.25rem,5vw,5rem);
+  --maxw:1240px;
+  --mm:22px;
+}
+@media (max-width:760px){ :root{ --mm:13px; } }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--light); color:var(--bark);
+  font-family:'Jost',sans-serif; font-weight:300; font-size:16px; line-height:1.7;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--oak);outline-offset:3px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--bark);margin:0}
+h1{font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.08}
+h1 em,h2 em{font-style:italic;color:var(--oak)}
+h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1.15}
+h3{font-family:'Jost',sans-serif;font-weight:500;font-size:1.02rem;line-height:1.4;margin:0;letter-spacing:.01em}
+
+.sec-tag{
+  font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+  margin:0 0 1.4rem;display:flex;align-items:center;gap:.8rem;font-weight:400;
+}
+.sec-tag::before{content:'';display:block;width:2.4rem;height:1px;background:var(--gold)}
+.lede{font-size:.98rem;line-height:1.85;color:rgba(46,31,15,.72);max-width:58ch;font-weight:300}
+
+/* ===== buttons — site style ===== */
+.btn-primary,.btn-secondary{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:'Jost',sans-serif;font-size:.74rem;font-weight:400;
+  letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+  padding:.85rem 2rem;border:1px solid transparent;cursor:pointer;transition:all .25s;
+}
+.btn-primary{background:var(--bark);color:var(--cream)}
+.btn-primary:hover{background:var(--oak)}
+.btn-secondary{border-color:var(--oak);color:var(--oak);background:transparent}
+.btn-secondary:hover{background:var(--oak);color:var(--light)}
+.btn-sm{padding:.6rem 1.3rem;font-size:.66rem}
+
+/* ===== nav ===== */
+#navbar{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:2rem;
+  padding:.65rem var(--gut);background:rgba(250,250,246,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.logo-img{height:52px;object-fit:contain}
+.nav-links{display:flex;gap:2.2rem;list-style:none;margin:0 0 0 auto;padding:0}
+.nav-links a{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bark);text-decoration:none;opacity:.82;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{
+  font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding:.55rem 1.4rem;
+  border:1px solid var(--oak);color:var(--oak);text-decoration:none;transition:all .25s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--oak);color:var(--light)}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .logo-img{height:42px}
+  #navbar{gap:1rem}
+  .nav-cta{margin-left:auto}
+}
+
+/* ===== hero ===== */
+.hero{padding:clamp(2.8rem,6vw,5rem) 0 clamp(2rem,4vw,3.4rem)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.8rem,5vw,4rem);align-items:center}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr} }
+.hero-btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero-facts{
+  display:flex;flex-wrap:wrap;gap:.5rem 2.4rem;margin-top:2.2rem;padding-top:1.4rem;
+  border-top:1px solid var(--rule);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(46,31,15,.55);
+}
+.hero-facts b{color:var(--oak);font-weight:500}
+
+.detail{background:var(--cream);border:1px solid var(--rule);padding:1.3rem}
+.detail svg{width:100%;height:auto}
+.hero-shot img{width:100%;height:clamp(280px,34vw,420px);object-fit:cover;object-position:center 50%;display:block}
+.detail figcaption{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--rule);
+}
+.dr{opacity:0;animation:drIn .8s var(--ease) forwards}
+.dr2{animation-delay:.16s}.dr3{animation-delay:.32s}.dr4{animation-delay:.48s}.dr5{animation-delay:.64s}
+@keyframes drIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+
+/* ===== sections ===== */
+.sec{padding:clamp(3rem,6vw,5rem) 0;border-top:1px solid var(--rule)}
+.sec--cream{background:var(--cream)}
+.sec-head{max-width:62ch;margin-bottom:2.6rem}
+.sec-head p{margin:1rem 0 0}
+
+/* ===== chips ===== */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.chip{
+  font-family:'Jost',sans-serif;font-size:.68rem;font-weight:400;letter-spacing:.14em;
+  text-transform:uppercase;padding:.55rem 1.1rem;border:1px solid var(--rule);
+  background:transparent;color:var(--oak);cursor:pointer;transition:all .22s;
+}
+.chip:hover{border-color:var(--oak)}
+.chip[aria-pressed="true"]{background:var(--bark);border-color:var(--bark);color:var(--cream)}
+
+/* ===== material cards ===== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+@media (max-width:980px){ .grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:620px){ .grid{grid-template-columns:1fr} }
+
+.pcard{background:var(--light);border:1px solid var(--rule);display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s,transform .25s}
+.pcard:hover{border-color:var(--sand);transform:translateY(-3px)}
+.pcard[hidden]{display:none}
+.pcard-media{position:relative;aspect-ratio:4/3;background:var(--offwhite);overflow:hidden}
+.pcard-media img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
+.pcard-media svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.pcard-body{padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.pcard-body p{margin:.7rem 0 0;font-size:.86rem;line-height:1.75;color:rgba(46,31,15,.66)}
+.specs{list-style:none;margin:1.2rem 0 1.4rem;padding:1rem 0 0;border-top:1px solid var(--rule);font-size:.72rem;letter-spacing:.06em}
+.specs li{display:flex;justify-content:space-between;gap:1rem;padding:.24rem 0;color:rgba(46,31,15,.55);text-transform:uppercase}
+.specs b{color:var(--oak);font-weight:500;text-align:right;text-transform:none;letter-spacing:.02em}
+.pcard-foot{margin-top:auto;display:flex;align-items:stretch;gap:.6rem;flex-wrap:wrap}
+.dl-link{display:inline-flex;align-items:center;gap:.45rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oak);text-decoration:none;padding:.6rem 1.1rem;border:1px solid var(--rule);background:transparent;transition:border-color .25s,background .25s,color .25s}
+.dl-link:hover{border-color:var(--oak);background:var(--oak);color:var(--light)}
+.dl-link svg{width:13px;height:13px;fill:currentColor;flex:0 0 13px}
+.check-row{display:flex;align-items:flex-start;gap:.7rem;padding:.9rem 0 .2rem}
+.check-row input{width:16px;height:16px;flex:0 0 16px;margin:.18rem 0 0;accent-color:var(--sand)}
+.check-row label{font-size:.82rem;color:rgba(245,239,228,.72);line-height:1.6;letter-spacing:0;text-transform:none;margin:0;cursor:pointer}
+
+/* ===== portfolio ===== */
+.sec--off{background:var(--offwhite)}
+.port-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.port-item{position:relative;overflow:hidden;background:#1a1206;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.port-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.port-item:hover{transform:translateY(-3px);box-shadow:0 22px 50px -28px rgba(20,12,4,.45)}
+.port-item:hover img{transform:scale(1.04)}
+.port-label{position:absolute;bottom:0;left:0;right:0;padding:.85rem 1.1rem;background:linear-gradient(to top,rgba(30,18,6,.85),transparent);color:var(--cream);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.port-item:hover .port-label{opacity:1}
+.pw{grid-column:span 6;height:400px}   /* landscape shots */
+.pwide{grid-column:span 12;height:430px}  /* full-width landscape */
+.pt{grid-column:span 3;height:420px}   /* portrait shots  */
+@media (max-width:900px){
+  .port-grid{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .pw{grid-column:span 2;height:250px}
+  .pwide{grid-column:span 2;height:260px}
+  .pt{grid-column:span 1;height:320px}
+  .port-label{opacity:1;font-size:.62rem}
+}
+@media (max-width:520px){
+  .port-grid{grid-template-columns:1fr}
+  .pw{grid-column:span 1;height:230px}
+  .pwide{grid-column:span 1;height:240px}
+  .pt{grid-column:span 1;height:340px}
+}
+
+/* ===== steps ===== */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4rem}
+@media (max-width:980px){ .steps{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:520px){ .steps{grid-template-columns:1fr} }
+.step{border-top:1px solid var(--bark);padding-top:1rem}
+.step-n{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--sand);line-height:1}
+.step h3{margin:.5rem 0 .5rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.step p{margin:0;font-size:.82rem;line-height:1.7;color:rgba(46,31,15,.62)}
+
+/* ===== faq ===== */
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:1.15rem 2.4rem 1.15rem 0;position:relative;font-size:.95rem;font-weight:400}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.3rem;top:1rem;font-size:1.2rem;color:var(--oak);font-weight:300}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 1.3rem;color:rgba(46,31,15,.66);font-size:.88rem;line-height:1.85;max-width:72ch}
+
+/* ===== quote ===== */
+.quote{background:var(--bark);color:var(--cream);border-top:0}
+.quote h2{color:var(--cream)}
+.quote h2 em{color:var(--sand)}
+.quote .sec-tag{color:var(--sand)}
+.quote .sec-tag::before{background:var(--sand)}
+.quote-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4.5rem)}
+@media (max-width:880px){ .quote-grid{grid-template-columns:1fr} }
+.quote-aside p{color:rgba(245,239,228,.6);font-size:.9rem;line-height:1.85}
+
+.contact-rows{margin-top:2rem;display:flex;flex-direction:column}
+.crow-link{
+  display:flex;align-items:center;gap:.95rem;padding:.85rem 0;text-decoration:none;
+  border-bottom:1px solid rgba(245,239,228,.1);color:rgba(245,239,228,.78);font-size:.88rem;transition:color .2s;
+}
+.crow-link:hover{color:#fff}
+.crow-link .ico{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center}
+.crow-link .lbl{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,239,228,.42);display:block;margin-bottom:.15rem}
+.ico-wa{background:#25D366}
+.ico-fb{background:#1877F2}
+.ico-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.ico-call{background:var(--moss)}
+.ico svg{width:17px;height:17px;fill:#fff}
+
+/* ===== form ===== */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.full{grid-column:1/-1}
+@media (max-width:560px){ .form{grid-template-columns:1fr} }
+.field label{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,239,228,.45);margin-bottom:.45rem}
+.field input,.field select,.field textarea{
+  width:100%;font-family:'Jost',sans-serif;font-weight:300;font-size:.9rem;color:var(--cream);
+  background:transparent;border:1px solid rgba(245,239,228,.2);padding:.72rem .8rem;border-radius:0;
+}
+.field textarea{resize:vertical;min-height:92px}
+.field select option{color:var(--bark)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sand);outline:none}
+.form .btn-primary{background:var(--sand);color:var(--bark);justify-content:center;width:100%}
+.form .btn-primary:hover{background:var(--cream)}
+.consent{font-size:.68rem;color:rgba(245,239,228,.35);margin:.5rem 0 0;letter-spacing:.06em}
+[data-fs-success],[data-fs-error]{grid-column:1/-1;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 0}
+[data-fs-success]{color:var(--sand)}
+[data-fs-error]{color:#D89B9B}
+
+/* ===== footer — mirrors thinkwood.in ===== */
+.footer-main{background:#1a0e05;padding:4rem 5rem 2rem;box-sizing:border-box;display:flex;flex-direction:column}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;width:100%;align-items:start}
+.footer-three-cols{display:contents}
+.footer-logo-img{height:52px;object-fit:contain;margin-bottom:1.2rem}
+.footer-brand-desc{font-size:0.82rem;color:rgba(245,239,228,0.55);line-height:1.75;max-width:240px;margin-bottom:1.5rem}
+.footer-socials{display:flex;gap:0.75rem}
+.footer-social-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all 0.25s;flex-shrink:0;border:1px solid rgba(245,239,228,0.2)}
+.footer-social-btn svg{width:17px;height:17px;fill:rgba(245,239,228,.75);transition:fill .25s}
+.footer-social-btn:hover{border-color:transparent}
+.footer-social-btn:hover svg{fill:#fff}
+.footer-social-btn.wa:hover{background:#25D366}
+.footer-social-btn.fb:hover{background:#1877F2}
+.footer-social-btn.ig:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.footer-social-btn.call:hover{background:var(--moss)}
+.footer-col-title{font-size:0.65rem;letter-spacing:0.26em;text-transform:uppercase;color:#C4956C;margin-bottom:1.4rem}
+.footer-col-links{display:flex;flex-direction:column;gap:0.75rem}
+.footer-col-links a{font-size:0.84rem;color:rgba(245,239,228,0.65);text-decoration:none;transition:color 0.2s}
+.footer-col-links a:hover{color:#fff}
+.footer-visit-item{font-size:0.84rem;color:rgba(245,239,228,0.65);line-height:1.7;margin:0 0 0.5rem}
+.footer-visit-item a{color:rgba(245,239,228,0.65);text-decoration:none;transition:color 0.2s}
+.footer-visit-item a:hover{color:#fff}
+.footer-bottom-bar{border-top:1px solid rgba(245,239,228,0.08);padding:1.2rem 0 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;width:100%;margin-top:auto}
+.footer-copy,.footer-location{font-size:0.72rem;color:rgba(245,239,228,0.3);letter-spacing:0.06em;margin:0}
+@media (max-width:900px){
+  .footer-main{padding:3rem 2rem 2rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem}
+  .footer-three-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem}
+  .footer-col-links a{font-size:0.75rem}
+  .footer-col-title{font-size:0.6rem;margin-bottom:0.6rem}
+  .footer-visit-item{font-size:0.75rem}
+}
+@media (max-width:520px){ .footer-main{padding:2.5rem 1.25rem 1.5rem} }
+
+/* ===== whatsapp float ===== */
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:80;width:54px;height:54px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(26,14,5,.28)}
+.wa-fab svg{width:28px;height:28px;fill:#fff}
+
+/* ===== reveal ===== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .dr{opacity:1}
+}
+
+/* ===== breadcrumb / back to site ===== */
+.crumb{background:var(--cream);border-bottom:1px solid var(--rule)}
+.crumb-in{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  padding:.6rem 0;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.crumb a{color:var(--oak);text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;transition:opacity .2s}
+.crumb a:hover{opacity:.65}
+.crumb a svg{width:11px;height:11px;fill:currentColor}
+.crumb .sep{color:rgba(46,31,15,.28)}
+.crumb .here{color:rgba(46,31,15,.5)}
+@media (max-width:520px){ .crumb-in{font-size:.62rem;letter-spacing:.12em} }
+
+/* ===== sticky top bar ===== */
+/* nav + breadcrumb travel together, so "Back to Thinkwood" stays reachable from anywhere on the page */
+.topbar{position:sticky;top:0;z-index:60}
+.topbar #navbar{position:static}
+section[id]{scroll-margin-top:132px}
+/* ===== mobile layer ===== */
+@media (max-width:900px){
+  #navbar{padding:.4rem var(--gut);gap:.75rem}
+  .logo-img{height:36px}
+  .nav-cta{padding:.6rem 1rem;font-size:.7rem;letter-spacing:.12em}
+  .crumb-in{flex-wrap:nowrap;overflow:hidden;padding:.3rem 0;font-size:.72rem;letter-spacing:.1em;gap:.45rem}
+  .crumb-in>*{white-space:nowrap;flex-shrink:0}
+  .crumb .here{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .crumb a{padding:.3rem 0}
+  section[id]{scroll-margin-top:96px}
+  /* 16px stops iPhone Safari zooming the page when a field is tapped */
+  .field input,.field select,.field textarea{font-size:16px}
+  .footer-three-cols{grid-template-columns:1fr 1fr;gap:1.6rem 1rem}
+  .footer-three-cols>div:last-child{grid-column:1/-1}
+  .footer-col-links{gap:.15rem}
+  .footer-col-links a{font-size:.9rem;padding:.4rem 0}
+  .footer-col-title{font-size:.68rem}
+  .footer-visit-item{font-size:.9rem}
+  /* leaves room so the floating WhatsApp button never covers the copyright line */
+  .footer-main{padding-bottom:6rem}
+  .port-label{opacity:1}
+}
+@media (max-width:620px){
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .hero-btns a{justify-content:center}
+  .sec-tag{font-size:.74rem;letter-spacing:.2em}
+  .pcard-tag{font-size:.66rem}
+  .specs{font-size:.78rem}
+  .specs li{flex-wrap:wrap;column-gap:.75rem}
+  .specs b{margin-left:auto;min-width:0;overflow-wrap:anywhere}
+  .pcard-foot>*,.coll-foot>*{flex:1 1 0;justify-content:center;min-height:44px}
+  .btn-sm,.dl-link{font-size:.72rem}
+  .port-label{font-size:.72rem}
+  .chip{min-height:42px;font-size:.72rem}
+  .step p,.faq details p{font-size:.92rem}
+  .wa-fab{width:50px;height:50px;right:14px;bottom:14px}
+  .check-row input{width:20px;height:20px;flex:0 0 20px}
+}
+
+/* ===== card gallery ===== */
+.pcard-media,.coll-media{position:relative}
+.pcard-media img[data-g],.coll-media img[data-g]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;z-index:2}
+.pcard-media img[data-g].is-on,.coll-media img[data-g].is-on{opacity:1}
+.gdots{position:absolute;left:0;right:0;bottom:.55rem;display:flex;justify-content:center;gap:.38rem;z-index:6}
+.gdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer;transition:background .2s,transform .2s}
+.gdots button.is-on{background:#fff;transform:scale(1.25)}
+@media (hover:hover){.gdots button:hover{background:#fff}}
+@media (max-width:620px){.gdots button{width:9px;height:9px}}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#2E1F0F;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 6px rgba(46,31,15,.22);opacity:0;transition:opacity .25s,background .2s}
+.gnav svg{position:static;inset:auto;width:13px;height:13px;fill:currentColor;display:block}
+.gprev{left:.5rem}
+.gnext{right:.5rem}
+.gnext svg{transform:rotate(180deg)}
+.pcard-media:hover .gnav,.coll-media:hover .gnav,.gnav:focus-visible{opacity:1}
+.gnav:hover{background:#fff}
+@media (hover:none){.gnav{opacity:.82}}
+@media (max-width:620px){.gnav{width:34px;height:34px}}
+
+/* ===== immersive layer: product strip, full view, mobile contact bar ===== */
+.jump{position:sticky;top:var(--tbh,96px);z-index:50;background:rgba(245,239,228,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(var(--gut)*-1) 1.4rem;padding:.65rem var(--gut) .55rem}
+.jump-in{display:flex;gap:.8rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jump-in::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:72px;text-decoration:none}
+.jump img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--cream);box-shadow:0 0 0 1px var(--rule);transition:box-shadow .2s}
+.jump span{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;color:var(--oak)}
+.jump a.is-on img{box-shadow:0 0 0 2px var(--oak)}
+.jump a.is-on span{color:var(--bark);font-weight:500}
+.pcard{scroll-margin-top:calc(var(--tbh,96px) + var(--jh,100px) + 14px)}
+#cardGrid .pcard.reveal{transform:none;transition:opacity .7s var(--ease)}
+.pcard.flash{animation:cardflash 2.4s var(--ease)}
+@keyframes cardflash{0%,55%{box-shadow:0 0 0 3px var(--sand)}100%{box-shadow:0 0 0 0 rgba(201,169,122,0)}}
+.pcard h3{cursor:pointer}
+.pcard-zoom{position:absolute;top:.6rem;right:.6rem;z-index:8;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--bark);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px rgba(46,31,15,.22)}
+.pcard-zoom svg{position:static;width:17px;height:17px;fill:currentColor}
+.pcard-foot .view{padding:.6rem 1.1rem}
+
+.qv[hidden]{display:none}
+.qv{position:fixed;inset:0;z-index:120;background:rgba(20,12,4,.62);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+.qv.open{opacity:1}
+.qv-box{background:var(--light);width:min(1040px,94vw);height:min(640px,90vh);display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;transform:translateY(18px);transition:transform .35s var(--ease)}
+.qv.open .qv-box{transform:none}
+.qv-gal{position:relative;background:#1a1206;min-height:0}
+.qv-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qv-track::-webkit-scrollbar{display:none}
+.qv-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.qv-count{position:absolute;left:.9rem;bottom:.9rem;font-size:.66rem;letter-spacing:.18em;color:#fff;background:rgba(0,0,0,.45);padding:.3rem .65rem}
+.qv-close{position:absolute;top:.8rem;right:.8rem;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--bark);font-size:1.6rem;line-height:1;cursor:pointer}
+.qv-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer}
+.qv-arrow svg{width:16px;height:16px;fill:var(--bark)}
+.qv-prev{left:.8rem}.qv-next{right:.8rem}.qv-next svg{transform:rotate(180deg)}
+.qv-info{padding:2.2rem 2.2rem 1.6rem;overflow-y:auto;display:flex;flex-direction:column}
+.qv-info .sec-tag{margin-bottom:.8rem}
+.qv-info h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.qv-thumbs{display:flex;gap:.5rem;margin:1.1rem 0 .2rem}
+.qv-thumbs button{width:58px;height:44px;padding:0;border:0;cursor:pointer;opacity:.55;outline:1px solid var(--rule);transition:opacity .2s}
+.qv-thumbs button.is-on{opacity:1;outline:2px solid var(--oak)}
+.qv-thumbs img{width:100%;height:100%;object-fit:cover}
+.qv-desc{margin:.9rem 0 0;font-size:.9rem;line-height:1.8;color:rgba(46,31,15,.7)}
+.qv-info .specs{margin:1.1rem 0 0}
+.qv-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:1.4rem}
+.qv-wa{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;flex:1 1 100%;min-height:48px;background:#25D366;color:#fff;text-decoration:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.qv-wa svg{width:21px;height:21px;fill:#fff;flex:0 0 21px}
+.qv-wa:hover{background:#1EBE5B}
+.qv-acts .btn-sm,.qv-acts .dl-link{flex:1;justify-content:center;min-height:44px}
+body.qv-lock{overflow:hidden}
+
+.mbar{display:none}
+@media (max-width:900px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:rgba(250,250,246,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--rule)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--oak);color:var(--oak);font-weight:400}
+  .mbar svg{width:17px;height:17px;fill:currentColor}
+  .mbar .m-wa svg{width:20px;height:20px}
+  .mbar .m-wa{background:#25D366;border-color:#25D366;color:#fff}
+  .mbar .m-rate{background:var(--bark);border-color:var(--bark);color:var(--cream)}
+  .wa-fab{display:none}
+  body{padding-bottom:66px}
+}
+@media (max-width:760px){
+  .qv{align-items:stretch}
+  .qv-box{width:100%;height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .qv-gal{height:54vh}
+  .qv-arrow{display:none}
+  .qv-info{padding:1.3rem var(--gut) 0}
+  .qv-thumbs{display:none}
+  .qv-acts{position:sticky;bottom:0;background:var(--light);margin:0 calc(var(--gut)*-1);padding:.7rem var(--gut) calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+}
+@media (max-width:620px){
+  /* photo first on phones */
+  .hero{padding:0 0 1.6rem}
+  .hero-grid{gap:1.3rem}
+  .hero-shot{order:-1;margin:0 calc(var(--gut)*-1)!important;padding:0;border:0;position:relative}
+  .hero-shot img{height:min(48vh,420px);min-height:250px}
+  .hero-shot figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:1.6rem var(--gut) .7rem;border:0;color:var(--cream);font-size:.58rem;background:linear-gradient(to top,rgba(26,14,5,.8),transparent)}
+  .hero .sec-tag{margin-bottom:.7rem}
+  .hero h1{font-size:2.25rem}
+  .hero .lede,.hero-btns{display:none}
+  .hero-facts{margin-top:1rem;padding-top:.8rem;gap:.25rem 1.2rem;font-size:.64rem}
+  #materials{padding-top:1.8rem}
+  #materials .sec-head{margin-bottom:1rem}
+  #materials .sec-head .lede{display:none}
+  #materials h2{font-size:1.9rem}
+  .jump{margin-bottom:1rem}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut)*-1) 1.1rem;padding:0 var(--gut)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:.45rem .9rem}
+  .grid{gap:1rem}
+  .pcard-body{padding:1rem 1.05rem 1.05rem}
+  .pcard-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.35rem;font-size:.88rem}
+  .pcard .specs{display:none}
+  .pcard-foot{margin-top:.9rem;gap:.45rem}
+  .pcard-foot>*{padding-left:.4rem;padding-right:.4rem;letter-spacing:.1em}
+}
+@media (prefers-reduced-motion:reduce){.pcard.flash{animation:none;box-shadow:0 0 0 3px var(--sand)}}
+/* ===== About page ===== */
+.ab-story{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.ab-copy p{font-size:1rem;line-height:1.9;color:rgba(46,31,15,.75);font-weight:300;margin:1.1rem 0 0;max-width:60ch}
+.ab-copy p:first-child{margin-top:1.6rem}
+.ab-fig{margin:0}
+.ab-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ab-fig figcaption{margin-top:.7rem;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(46,31,15,.55)}
+.ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 2rem}
+.ab-stat{border-top:1px solid var(--bark);padding-top:1.1rem}
+.ab-stat b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2.4rem,4.4vw,3.4rem);line-height:1;color:var(--oak);font-variant-numeric:lining-nums}
+.ab-stat h3{margin:.7rem 0 .45rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.ab-stat p{margin:0;font-size:.86rem;line-height:1.7;color:rgba(46,31,15,.62)}
+.ab-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.ab-cat{position:relative;display:block;height:300px;overflow:hidden;background:#1a1206;color:var(--cream);text-decoration:none}
+.ab-cat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.ab-cat:hover img{transform:scale(1.05)}
+.ab-cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,6,.88),rgba(30,18,6,.05) 60%)}
+.ab-cat-txt{position:absolute;left:1.1rem;right:2.6rem;bottom:1rem;z-index:1}
+.ab-cat-txt b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.45rem;line-height:1.15}
+.ab-cat-txt span{display:block;margin-top:.3rem;font-size:.72rem;letter-spacing:.06em;color:rgba(245,239,228,.75)}
+.ab-arrow{position:absolute;right:1rem;bottom:1rem;z-index:1;font-size:1.1rem;transition:transform .3s}
+.ab-cat:hover .ab-arrow{transform:translateX(4px)}
+.steps.ab-why{grid-template-columns:repeat(4,1fr);gap:2rem 1.6rem}
+.steps.ab-proc{grid-template-columns:repeat(3,1fr);gap:2rem 1.6rem}
+.ab-more{margin:2rem 0 0;text-align:center}
+@media (max-width:980px){
+  .ab-cats{grid-template-columns:repeat(2,1fr)}
+  .steps.ab-why,.steps.ab-proc{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){ .ab-story{grid-template-columns:1fr} .ab-fig img{aspect-ratio:4/3} }
+@media (max-width:620px){
+  .ab-hero .lede,.ab-hero .hero-btns{display:block!important}
+  .ab-hero .hero-btns{display:flex!important}
+  .ab-stats{grid-template-columns:repeat(2,1fr);gap:1.6rem 1.1rem}
+  .ab-stat p{font-size:.84rem}
+  .ab-cats{grid-template-columns:1fr 1fr;gap:.6rem}
+  .ab-cat{height:190px}
+  .ab-cat-txt{left:.75rem;right:.75rem;bottom:.7rem}
+  .ab-cat-txt b{font-size:1.1rem}
+  .ab-cat-txt span,.ab-arrow{display:none}
+  .steps.ab-why,.steps.ab-proc{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<div class="topbar">
+<nav id="navbar">
+  <a href="index.html"><img class="logo-img" src="images/cladding/logo-nav.png" alt="Thinkwood Decorative Woods"></a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#work">Our Work</a></li>
+  </ul>
+  <a href="#quote" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- ===== BREADCRUMB ===== -->
+<div class="crumb">
+  <div class="wrap crumb-in">
+    <a href="https://thinkwood.in/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>Back to Thinkwood</a>
+    <span class="sep">/</span>
+        <span class="here">About Us</span>
+  </div>
+</div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero ab-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="sec-tag">About Thinkwood</p>
+      <h1>Better materials.<br><em>Fitted perfectly.</em></h1>
+      <p class="lede" style="margin-top:1.4rem">
+        We supply and install cladding, decking, laminates, louvres, flooring and lift interiors
+        for homes, offices, hotels, clubs and schools. Thinkwood started in 2019, but we've been
+        in the building materials trade since 2005.
+      </p>
+      <div class="hero-btns">
+        <a href="#quote" class="btn-primary">Visit Our Studio</a>
+        <a href="#work" class="btn-secondary">See Our Work</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>Since 2005</b> · in the trade</div>
+        <div><b>2000+</b> · projects delivered</div>
+        <div><b>Supply + install</b> · one team</div>
+      </div>
+    </div>
+
+    <figure class="detail hero-shot" style="margin:0">
+      <img src="images/home/hero-img-wrap.jpg" fetchpriority="high" alt="Inside the Thinkwood Experience Centre, with material samples on the walls" style="object-position:center 55%">
+      <figcaption>Our Experience Centre — Every Material On The Wall</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section class="sec sec--cream" id="story">
+  <div class="wrap ab-story">
+    <div class="reveal">
+      <p class="sec-tag">01 — Our Story</p>
+      <h2>It's rarely the design.<br><em>It's usually the material.</em></h2>
+      <div class="ab-copy">
+        <p>Our journey began alongside architects and interior designers, representing a leading
+          uPVC window brand. Over the years we were among the first to bring uPVC windows,
+          elevators and stack parking to our market.</p>
+        <p>Twenty years in building materials taught us something important. When things go wrong
+          on site, it's rarely the design. More often, it comes down to the material, the detailing
+          or the installation.</p>
+        <p>So in 2019 we started Thinkwood with a simple idea: bring better materials to the market,
+          and take responsibility for how they're supplied and installed.</p>
+        <p>Every product we offer, Indian or international, is chosen for what it does best: its
+          design, performance, durability or application. And our job doesn't end at installation.
+          We stay involved until handover, and we're still a phone call away long after.</p>
+      </div>
+    </div>
+    <figure class="ab-fig reveal">
+      <img src="images/cladding/hero-swimming-club.jpg" alt="Fluted composite wood cladding across the entrance wall and soffit at the Calcutta Swimming Club" loading="lazy">
+      <figcaption>Calcutta Swimming Club — Composite Wood Entrance Cladding</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== JOURNEY ===== -->
+<section class="sec" id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-tag">02 — Our Journey</p>
+      <h2>The short version,<br><em>in six numbers.</em></h2>
+    </div>
+    <div class="ab-stats reveal">
+      <div class="ab-stat"><b>2005</b><h3>In The Trade Since</h3><p>Among the first to bring uPVC windows, multi-level car parking and elevators to our market.</p></div>
+      <div class="ab-stat"><b>2019</b><h3>Thinkwood Begins</h3><p>Started with a new range of decorative solid wood products, then grew into exteriors.</p></div>
+      <div class="ab-stat"><b>2000+</b><h3>Projects Delivered</h3><p>Homes, offices, hotels, clubs and institutions.</p></div>
+      <div class="ab-stat"><b>4</b><h3>Verticals</h3><p>Exteriors, interiors, outdoor landscape and lift interiors.</p></div>
+      <div class="ab-stat"><b>7</b><h3>Material Families</h3><p>Solid wood, composite wood, sintered stone, bonded metal, fused metal, aluminium and glass.</p></div>
+      <div class="ab-stat"><b>1</b><h3>Experience Centre</h3><p>A boutique studio near Exide, with the real material on the wall.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT WE DO ===== -->
+<section class="sec sec--cream" id="range">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-tag">03 — What We Do</p>
+      <h2>Both sides<br><em>of the wall.</em></h2>
+      <p class="lede">Facades, decks and cladding outside. Laminates, louvres, flooring and lift cabins inside. Tap any range to see the products.</p>
+    </div>
+    <div class="ab-cats reveal">
+      <a class="ab-cat" href="cladding.html"><img src="images/home/cladding-project.jpg" alt="Cladding" loading="lazy" style="object-position:center 45%"><span class="ab-cat-txt"><b>Cladding</b><span>Facades and feature walls</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ab-cat" href="decking.html"><img src="images/home/wpc-decking-rooftop-terrace.jpg" alt="Decking" loading="lazy" style="object-position:center 60%"><span class="ab-cat-txt"><b>Decking</b><span>Terraces, pools and balconies</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ab-cat" href="laminates-and-louvres.html"><img src="images/home/fluted-wall-panel-headboard-feature.jpg" alt="Laminates &amp; Louvres" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>Laminates &amp; Louvres</b><span>Wall panels, louvres and laminates</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ab-cat" href="flooring.html"><img src="images/home/herringbone-dark-oak-flooring-living-room.jpg" alt="Flooring" loading="lazy" style="object-position:center 60%"><span class="ab-cat-txt"><b>Flooring</b><span>Wood-look and herringbone floors</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ab-cat" href="high-gloss-laminates.html"><img src="images/high-gloss/kitchen-navy.jpg" alt="High Gloss Laminates" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>High Gloss Laminates</b><span>Mirror-finish furniture sheets</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ab-cat" href="highlighters.html"><img src="images/home/textured-stone-highlighter-wall.jpg" alt="Highlighters" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>Highlighters</b><span>Stone, clay and textured walls</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ab-cat" href="forms-and-surfaces.html"><img src="images/home/lift-interior-onyx-and-burl-veneer.jpg" alt="Lift Interiors &amp; Metal" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>Lift Interiors &amp; Metal</b><span>Lift cabins, metal and glass</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ab-cat" href="outdoor-landscaping-products.html"><img src="images/outdoor/large-themed-play-structure-in-a-public-garden-ongc-garden.jpg" alt="Outdoor &amp; Landscape" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>Outdoor &amp; Landscape</b><span>Play areas, outdoor gyms and signage</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-tag">04 — Why Thinkwood</p>
+      <h2>Fewer surprises on site.<br><em>That's what you're buying.</em></h2>
+      <p class="lede">The right material, the right advice, fitted by people who'll still pick up the phone next year.</p>
+    </div>
+    <div class="steps ab-why reveal">
+      <div class="step"><div class="step-n">01</div><h3>Twenty Years Of Trust</h3><p>In the trade since 2005. Most of our new work still comes by word of mouth.</p></div>
+      <div class="step"><div class="step-n">02</div><h3>A Room You Can Walk Into</h3><p>The real material is on the wall at our studio. Bring your client and decide in ten minutes.</p></div>
+      <div class="step"><div class="step-n">03</div><h3>We Fit What We Sell</h3><p>The same team supplies it and fits it. One number to call, one company responsible.</p></div>
+      <div class="step"><div class="step-n">04</div><h3>Material That Holds Up</h3><p>Picked to still look right years after handover, not just on opening day.</p></div>
+      <div class="step"><div class="step-n">05</div><h3>Inside And Outside</h3><p>Facades, decks and cladding through to laminates, louvres, flooring and lift cabins.</p></div>
+      <div class="step"><div class="step-n">06</div><h3>One Source, Not Five</h3><p>Facade, decking, lift cabin and interior panelling on one order, with one site team.</p></div>
+      <div class="step"><div class="step-n">07</div><h3>We Answer After Handover</h3><p>A replacement panel, a maintenance question, the next project. We're still here.</p></div>
+      <div class="step"><div class="step-n">08</div><h3>Curated, Not Bloated</h3><p>We turn down more brands than we take on. Nothing is in our range just for the margin.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK ===== -->
+<section class="sec sec--off" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-tag">05 — Our Work</p>
+      <h2>Places we've<br><em>finished.</em></h2>
+      <p class="lede">Hotels, clubs, restaurants and private homes. Different brief, different material, same team on site.</p>
+    </div>
+    <div class="port-grid reveal">
+      <div class="port-item pwide"><img src="images/home/hyatt-centric.jpg" alt="Hyatt Centric — Facade and Entrance Cladding" loading="lazy" style="object-position:center 55%"><div class="port-label">Hyatt Centric — Facade &amp; Entrance Cladding</div></div>
+      <div class="port-item pt"><img src="images/home/drunken-teddy.jpg" alt="Drunken Teddy — Rooftop Decking" loading="lazy" style="object-position:center 60%"><div class="port-label">Drunken Teddy — Rooftop Decking</div></div>
+      <div class="port-item pt"><img src="images/home/lift-interior-onyx-and-burl-veneer.jpg" alt="Lift Interior — Onyx and Burl Veneer" loading="lazy" style="object-position:center 50%"><div class="port-label">Lift Interior — Onyx &amp; Burl Veneer</div></div>
+      <div class="port-item pt"><img src="images/home/pool-decking.jpg" alt="Rooftop Pool Decking" loading="lazy" style="object-position:center 50%"><div class="port-label">Rooftop Pool Decking</div></div>
+      <div class="port-item pt"><img src="images/home/residential-facade-composite-cladding-and-fins.jpg" alt="Residential Facade — Cladding and Fins" loading="lazy" style="object-position:center 45%"><div class="port-label">Residential Facade — Cladding &amp; Fins</div></div>
+    </div>
+    <p class="ab-more reveal"><a href="index.html#portfolio" class="btn-secondary">See More Projects</a></p>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-tag">06 — How We Work</p>
+      <h2>What working with us<br><em>actually looks like.</em></h2>
+    </div>
+    <div class="steps ab-proc reveal">
+      <div class="step"><div class="step-n">01</div><h3>Get In Touch</h3><p>Walk into our studio near Exide, or send your drawings on WhatsApp.</p></div>
+      <div class="step"><div class="step-n">02</div><h3>See The Material</h3><p>Handle samples, compare finishes side by side, take swatches to your client.</p></div>
+      <div class="step"><div class="step-n">03</div><h3>Get A Quote</h3><p>Priced per square foot, fitting included. Itemised, with nothing hidden.</p></div>
+      <div class="step"><div class="step-n">04</div><h3>Site Measurement</h3><p>We measure before we order. It's the cheapest way to avoid an expensive mistake.</p></div>
+      <div class="step"><div class="step-n">05</div><h3>Supply &amp; Install</h3><p>Material reaches site on the agreed date. Our team fits and finishes it.</p></div>
+      <div class="step"><div class="step-n">06</div><h3>Handover</h3><p>A final walk-through, cleaning, and simple instructions on looking after it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec quote" id="quote">
+  <div class="wrap quote-grid">
+    <div class="quote-aside">
+      <p class="sec-tag">Visit Or Enquire</p>
+      <h2>Send us a drawing.<br><em>We'll take it from there.</em></h2>
+      <p>Walk into our Experience Centre near Exide, or WhatsApp a drawing or a photo. We'll come back
+        with material options and a quote.</p>
+
+      <div class="contact-rows">
+        <a class="crow-link" href="https://wa.me/919830020010?text=Hi%20Thinkwood%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+          <span class="ico ico-wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg></span>
+          <span><span class="lbl">WhatsApp</span>Message us — fastest reply</span>
+        </a>
+        <a class="crow-link" href="tel:+919830020010">
+          <span class="ico ico-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.85 21 3 13.15 3 3.5a1 1 0 011-1H7.5a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></span>
+          <span><span class="lbl">Call</span>+91 98300 20010</span>
+        </a>
+        <a class="crow-link" href="https://www.instagram.com/thinkwood.in/" target="_blank" rel="noopener">
+          <span class="ico ico-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 00-2.13 1.38A5.9 5.9 0 00.63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 002.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 002.13-1.38 5.9 5.9 0 001.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 00-1.38-2.13A5.9 5.9 0 0019.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 114-4 4 4 0 01-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg></span>
+          <span><span class="lbl">Instagram</span>@thinkwood.in</span>
+        </a>
+        <a class="crow-link" href="https://www.facebook.com/thinkwoodofficial/" target="_blank" rel="noopener">
+          <span class="ico ico-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.03 4.39 11.03 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.5c-1.48 0-1.94.92-1.94 1.87v2.25h3.3l-.53 3.49h-2.77v8.44C19.61 23.1 24 18.1 24 12.07z"/></svg></span>
+          <span><span class="lbl">Facebook</span>Thinkwood Official</span>
+        </a>
+        <a class="crow-link" href="https://maps.google.com/?q=13C+Paul+Mansions+6+Bishop+Lefroy+Road+Kolkata+700020" target="_blank" rel="noopener">
+          <span class="ico" style="background:var(--oak)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/></svg></span>
+          <span><span class="lbl">Experience Centre</span>13C Paul Mansions, Bishop Lefroy Rd</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div data-fs-success style="display:none">Sent — we'll be in touch shortly.</div>
+      <div data-fs-error style="display:none"></div>
+
+      <form id="inquiry-form" class="form">
+        <input type="hidden" name="_subject" value="Enquiry from About page — thinkwood.in">
+        <input type="hidden" name="gclid" id="f_gclid">
+        <input type="hidden" name="utm_source" id="f_source">
+        <input type="hidden" name="utm_campaign" id="f_campaign">
+        <input type="hidden" name="utm_term" id="f_term">
+        <input type="hidden" name="landing_page" value="about">
+
+        <div class="field"><label for="q_name">Your Name</label><input id="q_name" type="text" name="name" data-fs-field required autocomplete="name"></div>
+        <div class="field"><label for="q_phone">Phone</label><input id="q_phone" type="tel" name="phone" data-fs-field required autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="q_email">Email</label><input id="q_email" type="email" name="email" data-fs-field autocomplete="email"></div>
+        <div class="field"><label for="q_city">Project Location</label><input id="q_city" type="text" name="location" data-fs-field placeholder="City or site location"></div>
+        <div class="field"><label for="q_material">Material Of Interest</label>
+          <select id="q_material" name="material" data-fs-field>
+          <option value="">Not sure yet — advise me</option>
+          <option>Cladding</option><option>Decking</option><option>Laminates &amp; Louvres</option>
+          <option>Flooring</option><option>High Gloss Laminates</option><option>Highlighters</option>
+          <option>Lift Interiors &amp; Metal</option><option>Outdoor &amp; Landscape</option>
+          </select>
+        </div>
+        <div class="field"><label for="q_area">Approx Area (sq ft)</label><input id="q_area" type="text" name="area" data-fs-field inputmode="numeric" placeholder="e.g. 1800"></div>
+        <div class="field full"><label for="q_msg">About Your Project</label><textarea id="q_msg" name="message" data-fs-field placeholder="What you\'re working on, where, and roughly when"></textarea></div>
+        <div class="full">
+          <button type="submit" class="btn-primary" data-fs-submit-btn>Send Inquiry</button>
+          <p class="consent">We'll only use this to answer your enquiry.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-main">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <img class="footer-logo-img" src="images/cladding/logo-footer.png" alt="Thinkwood Decorative Woods"/>
+      <p class="footer-brand-desc">Premium exterior and interior building materials for architects, designers, developers and homeowners across eastern India.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/thinkwood.in/" target="_blank" rel="noopener" class="footer-social-btn ig" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 00-2.13 1.38A5.9 5.9 0 00.63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 002.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 002.13-1.38 5.9 5.9 0 001.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 00-1.38-2.13A5.9 5.9 0 0019.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 114-4 4 4 0 01-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
+        </a>
+        <a href="https://www.facebook.com/thinkwoodofficial/" target="_blank" rel="noopener" class="footer-social-btn fb" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.03 4.39 11.03 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.5c-1.48 0-1.94.92-1.94 1.87v2.25h3.3l-.53 3.49h-2.77v8.44C19.61 23.1 24 18.1 24 12.07z"/></svg>
+        </a>
+        <a href="https://wa.me/919830020010" target="_blank" rel="noopener" class="footer-social-btn wa" aria-label="WhatsApp">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg>
+        </a>
+        <a href="tel:+919830020010" class="footer-social-btn call" aria-label="Call us">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.85 21 3 13.15 3 3.5a1 1 0 011-1H7.5a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-three-cols">
+      <div>
+        <p class="footer-col-title">Explore</p>
+        <div class="footer-col-links">
+          <a href="https://thinkwood.in/#products">What we offer</a>
+          <a href="https://thinkwood.in/#portfolio">Projects</a>
+          <a href="https://thinkwood.in/#why">Why Thinkwood</a>
+          <a href="https://thinkwood.in/#contact">Experience Centre</a>
+          <a href="#quote">Get a quote</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Products</p>
+        <div class="footer-col-links">
+          <a href="cladding.html">Cladding</a>
+          <a href="decking.html">Decking</a>
+          <a href="laminates-and-louvres.html">Laminates &amp; louvres</a>
+          <a href="high-gloss-laminates.html">High gloss laminates</a>
+          <a href="highlighters.html">Highlighters</a>
+          <a href="flooring.html">Flooring</a>
+          <a href="forms-and-surfaces.html">Forms + Surfaces</a>
+          <a href="outdoor-landscaping-products.html">Outdoor landscaping</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Visit</p>
+        <p class="footer-visit-item">13C Paul Mansions, 1st Floor<br>6 Bishop Lefroy Road<br>Kolkata 700020</p>
+        <p class="footer-visit-item"><a href="tel:+919830020010">+91 98300 20010</a></p>
+        <p class="footer-visit-item"><a href="mailto:thinkwood.ashish@gmail.com">thinkwood.ashish@gmail.com</a></p>
+        <p class="footer-visit-item">Mon – Sat · 10:30 AM to 7 PM</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom-bar">
+    <p class="footer-copy">© <span id="yr"></span> Thinkwood Decorative Woods. All rights reserved.</p>
+    <p class="footer-location">Kolkata, West Bengal, India</p>
+  </div>
+</footer>
+
+<!-- ===== MOBILE CONTACT BAR ===== -->
+<nav class="mbar" aria-label="Contact Thinkwood">
+  <a class="m-call" href="tel:+919830020010"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call</a>
+  <a class="m-wa" href="https://wa.me/919830020010?text=Hi%20Thinkwood%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg>WhatsApp</a>
+  <a class="m-rate" href="#quote">Get Rates</a>
+</nav>
+
+<a class="wa-fab" href="https://wa.me/919830020010?text=Hi%20Thinkwood%2C%20I%27d%20like%20to%20discuss%20a%20project." aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.489-2.007A15.93 15.93 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.758-1.843l-.485-.288-5.036 1.19 1.27-4.91-.318-.503A13.26 13.26 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.2-2.355-1.162-2.72-1.295-.366-.133-.632-.2-.899.2-.266.398-1.03 1.295-1.264 1.561-.232.266-.465.3-.863.1-.398-.2-1.681-.619-3.2-1.977-1.183-1.057-1.981-2.362-2.214-2.76-.232-.398-.025-.613.175-.811.18-.178.398-.465.598-.698.2-.232.266-.398.398-.664.133-.266.067-.498-.033-.698-.1-.2-.899-2.163-1.231-2.96-.324-.778-.653-.672-.899-.685l-.765-.013c-.266 0-.698.1-1.064.498-.366.398-1.397 1.365-1.397 3.328s1.43 3.86 1.63 4.127c.199.266 2.814 4.296 6.818 6.027.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.355-.962 2.688-1.893.332-.93.332-1.728.232-1.893-.099-.166-.365-.266-.763-.465z"/></svg>
+</a>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "About Thinkwood Decorative Woods", "url": "https://thinkwood.in/about.html", "about": {"@id": "https://thinkwood.in/#org"}}, {"@type": "HomeAndConstructionBusiness", "@id": "https://thinkwood.in/#org", "name": "Thinkwood Decorative Woods", "url": "https://thinkwood.in/", "logo": "https://thinkwood.in/favicon-512.png", "image": "https://thinkwood.in/images/og-cover.jpg", "foundingDate": "2019", "telephone": "+91-98300-20010", "email": "thinkwood.ashish@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "13C Paul Mansions, 1st Floor, 6 Bishop Lefroy Road", "addressLocality": "Kolkata", "postalCode": "700020", "addressRegion": "West Bengal", "addressCountry": "IN"}, "areaServed": [{"@type": "City", "name": "Kolkata"}, {"@type": "State", "name": "West Bengal"}], "sameAs": ["https://www.instagram.com/thinkwood.in/", "https://www.facebook.com/thinkwoodofficial/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thinkwood.in/"}, {"@type": "ListItem", "position": 2, "name": "About Us", "item": "https://thinkwood.in/about.html"}]}]}
+</script>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+document.querySelectorAll('.chip').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    var f=chip.dataset.filter;
+    document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===chip); });
+    document.querySelectorAll('#cardGrid .pcard').forEach(function(card){
+      card.hidden = !(f==='all' || card.dataset.use.split(' ').indexOf(f)>-1);
+    });
+  });
+});
+
+document.querySelectorAll('.ask').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.getElementById('q_material').value=btn.dataset.material;
+    document.getElementById('quote').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ document.getElementById('q_name').focus(); },650);
+  });
+});
+
+(function(){
+  var p=new URLSearchParams(location.search);
+  function set(id,k){ var el=document.getElementById(id); if(el) el.value=p.get(k)||''; }
+  set('f_gclid','gclid'); set('f_source','utm_source'); set('f_campaign','utm_campaign'); set('f_term','utm_term');
+})();
+
+(function(){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#inquiry-form', formId: 'mojzoogz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+
+<script>
+  /* card image galleries */
+  (function(){
+    var DELAY = 4500;
+    var slow = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>';
+    var players = [];
+
+    document.querySelectorAll('.pcard-media,.coll-media').forEach(function(m){
+      var imgs = [].slice.call(m.querySelectorAll('img[data-g]'));
+      if (imgs.length < 2) return;
+      var i = 0, timer = null, visible = false, hovering = false, held = 0;
+
+      var dots = document.createElement('div');
+      dots.className = 'gdots';
+      imgs.forEach(function(im, k){
+        if (k === 0) im.classList.add('is-on');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Photo ' + (k + 1) + ' of ' + imgs.length);
+        if (k === 0) b.classList.add('is-on');
+        b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); hold(); show(k); });
+        dots.appendChild(b);
+      });
+      m.appendChild(dots);
+
+      var prev = document.createElement('button');
+      prev.type = 'button';
+      prev.className = 'gnav gprev';
+      prev.setAttribute('aria-label', 'Previous photo');
+      prev.innerHTML = ARROW;
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'gnav gnext';
+      next.setAttribute('aria-label', 'Next photo');
+      next.innerHTML = ARROW;
+      prev.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); hold(); show(i - 1); });
+      next.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); hold(); show(i + 1); });
+      m.appendChild(prev);
+      m.appendChild(next);
+
+      function load(k){
+        var im = imgs[k];
+        if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); }
+      }
+      function show(k){
+        k = (k + imgs.length) % imgs.length;
+        load(k); load((k + 1) % imgs.length);
+        imgs.forEach(function(im, j){ im.classList.toggle('is-on', j === k); });
+        [].forEach.call(dots.children, function(b, j){ b.classList.toggle('is-on', j === k); });
+        i = k;
+      }
+      function hold(){ held = Date.now(); }
+      function tick(){
+        if (!visible || hovering || document.hidden) return;
+        if (Date.now() - held < DELAY) return;
+        show(i + 1);
+      }
+      function start(){ if (!timer && !slow) timer = setInterval(tick, DELAY); }
+      function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+
+      m.addEventListener('click', function(){ hold(); show(i + 1); });
+      m.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') hovering = true; });
+      m.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') hovering = false; });
+      var x0 = null;
+      m.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+      m.addEventListener('touchend', function(e){
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) { hold(); show(i + (dx < 0 ? 1 : -1)); }
+        x0 = null;
+      }, {passive:true});
+
+      players.push({el:m, on:function(v){ visible = v; if (v) { load(1); start(); } else stop(); }});
+    });
+
+    if (players.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          players.forEach(function(p){ if (p.el === en.target) p.on(en.isIntersecting); });
+        });
+      }, {threshold:.35});
+      players.forEach(function(p){ io.observe(p.el); });
+    } else {
+      players.forEach(function(p){ p.on(true); });
+    }
+  })();
+</script>
+</body>
+</html>
