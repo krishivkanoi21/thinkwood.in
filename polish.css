@@ -1,0 +1,49 @@
+/* Shared finishing rules for every page. Loaded after each page's own styles.
+   Colours are the site's own: bark 46,31,15 / oak 122,86,48 / sand #C9A97A / cream 245,239,228. */
+
+/* small text is never light-weight */
+body{font-weight:400}
+
+/* button labels stay on one line */
+.btn-primary,.btn-secondary,.btn-sm,.dl-link,.nav-cta,.submit-btn,.btn-visit,.btn-directions,.rng-cta,.port-next,.wa-big,.chip,.mbar a{white-space:nowrap}
+
+/* focus ring: oak on light, sand on dark */
+:focus-visible{outline:2px solid #7A5630;outline-offset:3px}
+.quote-aside :focus-visible,.form :focus-visible,.footer-main :focus-visible,.testi-section :focus-visible,.why-section :focus-visible,.rng-card :focus-visible{outline-color:#C9A97A}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid #C9A97A;outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-width:2px;outline-style:solid}
+
+/* photo galleries: the new photo fades in over the old one, so the background never flashes through */
+.pcard-media img[data-g],.coll-media img[data-g]{transition:opacity 0s .45s}
+.pcard-media img[data-g].is-on,.coll-media img[data-g].is-on{z-index:3;transition:opacity .45s ease}
+.pcard-media>:not(img),.coll-media>:not(img){z-index:4}
+
+/* row highlights reach past the text, which stays on the page's left edge */
+@media (hover:hover){
+  .faq summary:hover,.faq-btn:hover{background:rgba(122,86,48,.07);box-shadow:-.8rem 0 0 rgba(122,86,48,.07),.8rem 0 0 rgba(122,86,48,.07)}
+  .crow-link:hover{background:rgba(245,239,228,.06);box-shadow:-.8rem 0 0 rgba(245,239,228,.06),.8rem 0 0 rgba(245,239,228,.06)}
+}
+.jump-in{padding:3px;margin:-3px}
+
+/* say what went wrong in words, not only in red */
+[data-fs-error=""][data-fs-active]::before{content:"Not sent. Please try again, or message us on WhatsApp. "}
+
+/* opening quote marks hang outside the text edge */
+.tcard-quote{position:relative}
+.tcard-quote::before{position:absolute;right:100%;top:.62em;margin-right:.12rem;vertical-align:baseline}
+
+/* homepage: one left edge */
+.hero-left{padding-left:0}
+.testi-section,.faq-section{padding-left:5rem;padding-right:5rem}
+@media (max-width:1100px){.testi-section,.faq-section{padding-left:2rem;padding-right:2rem}}
+@media (max-width:900px){
+  .hero-left{padding-right:0}
+  section.hero#about,.testi-section,.faq-section,.why-section,#products,#portfolio,#contact{padding-left:1.25rem;padding-right:1.25rem}
+}
+.why-num{min-width:2.4rem}
+/* smallest phones: tighten long labels so they still fit on one line */
+@media (max-width:360px){
+  .btn-primary,.btn-secondary,.rng-cta{letter-spacing:.04em;padding-left:.8rem;padding-right:.8rem}
+  .rng-cta{padding-left:0;padding-right:0;font-size:.75rem;letter-spacing:0}
+  .btn-sm,.mbar a,.dl-link{letter-spacing:.02em}
+}
