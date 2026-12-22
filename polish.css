@@ -16,7 +16,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-width:2p
 /* photo galleries: the new photo fades in over the old one, so the background never flashes through */
 .pcard-media img[data-g],.coll-media img[data-g]{transition:opacity 0s .45s}
 .pcard-media img[data-g].is-on,.coll-media img[data-g].is-on{z-index:3;transition:opacity .45s ease}
-.pcard-media>:not(img),.coll-media>:not(img){z-index:4}
+.pcard-media>:not(img):not(svg),.coll-media>:not(img):not(svg){z-index:4}
 
 /* row highlights reach past the text, which stays on the page's left edge */
 @media (hover:hover){
