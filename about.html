@@ -518,7 +518,9 @@ body.qv-lock{overflow:hidden}
 .ab-stat b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2.4rem,4.4vw,3.4rem);line-height:1;color:var(--oak);font-variant-numeric:lining-nums}
 .ab-stat h3{margin:.7rem 0 .45rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
 .ab-stat p{margin:0;font-size:.86rem;line-height:1.7;color:rgba(46,31,15,.62)}
-.ab-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.ab-cats{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.ab-cat{grid-column:span 3}
+.ab-cat:nth-child(n+5){grid-column:span 4}
 .ab-cat{position:relative;display:block;height:300px;overflow:hidden;background:#1a1006;color:var(--cream);text-decoration:none}
 .ab-cat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
 .ab-cat:hover img{transform:scale(1.05)}
@@ -533,6 +535,8 @@ body.qv-lock{overflow:hidden}
 .ab-more{margin:2rem 0 0;text-align:center}
 @media (max-width:980px){
   .ab-cats{grid-template-columns:repeat(2,1fr)}
+  .ab-cat,.ab-cat:nth-child(n+5){grid-column:auto}
+  .ab-cat:last-child{grid-column:1/-1}
   .steps.ab-why,.steps.ab-proc{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){ .ab-story{grid-template-columns:1fr} .ab-fig img{aspect-ratio:4/3} }
@@ -643,7 +647,7 @@ body.qv-lock{overflow:hidden}
       <div class="ab-stat"><b>2005</b><h3>In The Trade Since</h3><p>Among the first to bring uPVC windows, multi-level car parking and elevators to our market.</p></div>
       <div class="ab-stat"><b>2019</b><h3>Thinkwood Begins</h3><p>Started with a new range of decorative solid wood products, then grew into exteriors.</p></div>
       <div class="ab-stat"><b>2000+</b><h3>Projects Delivered</h3><p>Homes, offices, hotels, clubs and institutions.</p></div>
-      <div class="ab-stat"><b>4</b><h3>Verticals</h3><p>Exteriors, interiors, outdoor landscape and lift interiors.</p></div>
+      <div class="ab-stat"><b>3</b><h3>Verticals</h3><p>Exteriors, interiors and lift interiors.</p></div>
       <div class="ab-stat"><b>7</b><h3>Material Families</h3><p>Solid wood, composite wood, sintered stone, bonded metal, fused metal, aluminium and glass.</p></div>
       <div class="ab-stat"><b>1</b><h3>Experience Centre</h3><p>A boutique studio near Exide, with the real material on the wall.</p></div>
     </div>
@@ -666,7 +670,6 @@ body.qv-lock{overflow:hidden}
       <a class="ab-cat" href="high-gloss-laminates.html"><img src="images/high-gloss/kitchen-navy.jpg" alt="High Gloss Laminates" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>High Gloss Laminates</b><span>Mirror-finish furniture sheets</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
       <a class="ab-cat" href="highlighters.html"><img src="images/home/textured-stone-highlighter-wall.jpg" alt="Highlighters" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>Highlighters</b><span>Stone, clay and textured walls</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
       <a class="ab-cat" href="forms-and-surfaces.html"><img src="images/home/lift-interior-onyx-and-burl-veneer.jpg" alt="Lift Interiors &amp; Metal" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>Lift Interiors &amp; Metal</b><span>Lift cabins, metal and glass</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
-      <a class="ab-cat" href="outdoor-landscaping-products.html"><img src="images/outdoor/large-themed-play-structure-in-a-public-garden-ongc-garden.jpg" alt="Outdoor &amp; Landscape" loading="lazy" style="object-position:center 50%"><span class="ab-cat-txt"><b>Outdoor &amp; Landscape</b><span>Play areas, outdoor gyms and signage</span></span><span class="ab-arrow" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -782,7 +785,7 @@ body.qv-lock{overflow:hidden}
           <option value="">Not sure yet — advise me</option>
           <option>Cladding</option><option>Decking</option><option>Laminates &amp; Louvres</option>
           <option>Flooring</option><option>High Gloss Laminates</option><option>Highlighters</option>
-          <option>Lift Interiors &amp; Metal</option><option>Outdoor &amp; Landscape</option>
+          <option>Lift Interiors &amp; Metal</option>
           </select>
         </div>
         <div class="field"><label for="q_area">Approx Area (sq ft)</label><input id="q_area" type="text" name="area" data-fs-field inputmode="numeric" placeholder="e.g. 1800"></div>
@@ -838,7 +841,6 @@ body.qv-lock{overflow:hidden}
           <a href="highlighters.html">Highlighters</a>
           <a href="flooring.html">Flooring</a>
           <a href="forms-and-surfaces.html">Forms + Surfaces</a>
-          <a href="outdoor-landscaping-products.html">Outdoor landscaping</a>
         </div>
       </div>
       <div>

@@ -47,3 +47,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-width:2p
   .rng-cta{padding-left:0;padding-right:0;font-size:.75rem;letter-spacing:0}
   .btn-sm,.mbar a,.dl-link{letter-spacing:.02em}
 }
+/* product cards: same spec rows, same order, visible on phones too */
+.pcard .specs,.coll .specs{display:block}
+.specs li{display:grid;grid-template-columns:6.4rem 1fr;gap:.75rem;align-items:baseline}
+.specs b{margin:0;text-align:left}
+@media (max-width:620px){
+  .pcard .specs,.coll .specs{margin:.9rem 0 0;padding-top:.7rem;font-size:.8rem}
+  .specs li{padding:.2rem 0}
+}
