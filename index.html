@@ -57,7 +57,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=3"/>
 <link rel="icon" type="image/png" sizes="180x180" href="favicon.png?v=3"/>
   <link rel="canonical" href="https://thinkwood.in/"/>
-  <link rel="preload" as="image" href="images/home/cladding-project-6.jpg" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/home/hero-img-wrap.jpg" fetchpriority="high"/>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3"/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
@@ -173,7 +173,6 @@
     .why-img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:sepia(15%)}
     .why-points{display:flex;flex-direction:column;gap:2.5rem}
     .why-point{display:flex;gap:1.4rem;align-items:flex-start}
-    .why-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);opacity:0.75;line-height:1;flex-shrink:0}
     .why-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream);margin-bottom:0.35rem}
     .why-text{font-size:0.83rem;color:rgba(245,239,228,0.82);line-height:1.8}
     .why-section .sec-tag{color:var(--sand)}
@@ -299,6 +298,8 @@ body.menu-open .nav-toggle span::after{top:0;transform:rotate(-45deg)}
 .reveal-stagger.in>*:nth-child(7){transition-delay:.65s}
 
 /* Hero ghost text subtle drift */
+@keyframes ghostDrift{0%{transform:translateX(0)}50%{transform:translateX(-14px)}100%{transform:translateX(0)}}
+.hero-ghost-text{animation:ghostDrift 16s ease-in-out infinite}
 
 /* Hero image gentle zoom on load */
 @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
@@ -437,6 +438,8 @@ section{padding:2.2rem 5rem}
 
 /* Hero headline shimmer accent */
 h1 em{position:relative;display:inline-block}
+h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.05em;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55;transform:scaleX(.6);transform-origin:left;animation:underlinePulse 5s ease-in-out infinite}
+@keyframes underlinePulse{0%,100%{transform:scaleX(.4);opacity:.35}50%{transform:scaleX(1);opacity:.7}}
 
 /* Mobile typography polish */
 @media(max-width:720px){
@@ -618,9 +621,9 @@ h1 em{position:relative;display:inline-block}
 @media(max-width:1024px){.rng-head{padding:0 2rem;margin:1.8rem 0 1rem}}
 @media(max-width:640px){.rng-head{padding:0 1.25rem;flex-wrap:wrap;gap:0.7rem}.rng-head-rule{display:none}.rng-head-sub{font-size:.75rem;width:100%}}
 
-#contact{scroll-margin-top:230px}
-@media(max-width:900px){#contact{scroll-margin-top:180px}}
-@media(max-width:560px){#contact{scroll-margin-top:150px}}
+/* menu links: each section stops just below the fixed menu bar */
+#products,#portfolio,#why,#contact{scroll-margin-top:80px}
+@media(max-width:560px){#products,#portfolio,#why,#contact{scroll-margin-top:61px}}
 
 .rng-cat{position:absolute;top:0.9rem;left:0.9rem;background:rgba(30,18,6,0.72);backdrop-filter:blur(6px);color:var(--sand);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:0.28rem 0.7rem;z-index:11;pointer-events:none;border:1px solid rgba(201,169,122,0.3)}
 .rng-grid:last-of-type{padding-bottom:4.5rem}
@@ -855,9 +858,7 @@ h1 em{position:relative;display:inline-block}
   @keyframes portPipFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @media (prefers-reduced-motion:reduce){.port-pip.active.run::after{animation:none}}
 
-  /* ===== homepage tidy: photo, headings, still motion ===== */
-  .hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-  h1{text-wrap:balance}
+  /* ===== homepage tidy: headings, still motion ===== */
 
   /* section headings start on the left edge; a board-joint line opens the two gallery sections */
   h2{text-wrap:balance}
@@ -920,15 +921,17 @@ h1 em{position:relative;display:inline-block}
 
 <section class="hero" id="about">
   <div class="hero-left reveal">
-    <h1>Cladding, decking and flooring, supplied and installed</h1>
-    <p class="hero-desc">We also supply laminates, louvres and feature walls. With 20+ years in the trade, we work with homeowners, architects, designers and developers, from picking the material to fitting it.</p>
+    <p class="hero-eyebrow">Decorative Woods</p>
+    <h1>Timeless Beauty.<br>Proven <em>Performance</em>.</h1>
+    <p class="hero-desc">Thinkwood is a trusted provider of premium interior and exterior building solutions. Backed by decades of industry expertise, we partner with interiors, architects, designers, developers, and homeowners to deliver quality, innovation, and reliable execution for every project.</p>
     <div class="hero-btns">
       <a href="#products" class="btn-primary">Explore Products</a>
       <a href="tel:+919830020010" class="btn-secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call Us</a>
     </div>
   </div>
   <div class="hero-right">
-    <img class="hero-photo" src="images/home/cladding-project-6.jpg" width="678" height="900" fetchpriority="high" alt="House front finished in composite wood cladding, a Thinkwood project"/>
+    <div class="hero-img-wrap"></div>
+    <div class="hero-ghost-text">Thinkwood</div>
   </div>
 </section>
 
@@ -943,19 +946,19 @@ h1 em{position:relative;display:inline-block}
     <div class="insight-divider"></div>
     <div class="insight-item reveal"><span class="insight-n" data-count="20"><span class="insight-num">20</span><em>+</em></span><span class="insight-l">Product Varieties</span></div>
     <div class="insight-divider"></div>
-    <div class="insight-item insight-item-text reveal"><span class="insight-tagline">Designed for the<br/><em>Indian climatic condition</em></span></div>
+    <div class="insight-item insight-item-text reveal"><span class="insight-tagline">Designed for the<br/><em>Indian climate</em></span></div>
   </div>
 </section>
 <section id="products">
 <div class="sec-head reveal">
-    <h2>High Performance Exterior Surfaces &amp; Premium Interior Solutions</h2>
-    <p class="sec-sub">We prioritise performance over others. Our exterior products are selected for functionality, durability, weather resistance, and an aesthetic that remains unchanged even a decade later.</p>
+    <h2>Exterior &amp; Interior Surfaces</h2>
+    <p class="sec-sub">We put performance first. Our exterior products are selected for functionality, durability, weather resistance, and an aesthetic that remains unchanged even a decade later.</p>
   </div>
   
 <div class="pl-wrapper">
   <div class="pl-intro">
     <div><div class="pl-intro-title">Everything We Supply</div></div>
-    <p class="pl-intro-sub">Every product listed here has been selected for a reason. If you don't see what you need, ask &mdash; we'll tell you honestly if we can help.</p>
+    <p class="pl-intro-sub">Don't see what you need? Ask us, and we'll tell you if we can help.</p>
   </div>
   <div class="rng-grid reveal-stagger">
     <article class="rng-card"><div class="rng-media"><div class="rng-cat">Exterior</div><div class="carousel" data-autoplay="0"><div class="carousel-track"><img loading="lazy" decoding="async" src="images/home/cladding-project-2.jpg" alt="Cladding project 2"/><img loading="lazy" decoding="async" src="images/home/cladding-project-4.jpg" alt="Cladding project 4" class="shift-up"/><img loading="lazy" decoding="async" src="images/home/cladding-project-6.jpg" alt="Cladding project 6"/></div><button class="carousel-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button class="carousel-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><div class="carousel-dots"><button class="carousel-dot active" aria-label="Go to image 1"></button><button class="carousel-dot" aria-label="Go to image 2"></button><button class="carousel-dot" aria-label="Go to image 3"></button></div></div><div class="rng-badge">Popular</div></div><div class="rng-body"><h3 class="rng-title">Cladding</h3><p class="rng-items">Composite / WPC &middot; Sintered Stone &middot; Metal Cladding &middot; Flexible Stone &amp; Clay &middot; Aluminium Cladding</p><a class="rng-cta" href="cladding.html?utm_source=website&utm_medium=range_card&utm_campaign=cladding">Explore Cladding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div><a class="rng-stretch" href="cladding.html?utm_source=website&utm_medium=range_card&utm_campaign=cladding" aria-label="Explore Cladding"></a></article>
@@ -963,42 +966,42 @@ h1 em{position:relative;display:inline-block}
     <article class="rng-card"><div class="rng-media"><div class="rng-cat">Interior</div><div class="carousel" data-autoplay="1800"><div class="carousel-track"><img loading="lazy" decoding="async" src="images/home/laminates.png" alt="Laminates"/><img loading="lazy" decoding="async" src="images/home/louvres.png" alt="Louvres"/><img loading="lazy" decoding="async" src="images/home/louvres-2.png" alt="Louvres"/></div><button class="carousel-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button class="carousel-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><div class="carousel-dots"><button class="carousel-dot active" aria-label="Go to image 1"></button><button class="carousel-dot" aria-label="Go to image 2"></button><button class="carousel-dot" aria-label="Go to image 3"></button></div></div></div><div class="rng-body"><h3 class="rng-title">Laminates &amp; Louvres</h3><p class="rng-items">Dorby &middot; HDHMR Louvres &middot; MCS Sheet</p><a class="rng-cta" href="laminates-and-louvres.html?utm_source=website&utm_medium=range_card&utm_campaign=laminates-louvres">Explore Laminates &amp; Louvres <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div><a class="rng-stretch" href="laminates-and-louvres.html?utm_source=website&utm_medium=range_card&utm_campaign=laminates-louvres" aria-label="Explore Laminates &amp; Louvres"></a></article>
     <article class="rng-card"><div class="rng-media"><div class="rng-cat">Interior</div><div class="carousel" data-autoplay="2700"><div class="carousel-track"><img loading="lazy" decoding="async" src="images/home/fluted-wall-panel-headboard-feature.jpg" alt="Fluted wall panel headboard feature"/><img loading="lazy" decoding="async" src="images/home/textured-stone-highlighter-wall.jpg" alt="Textured stone highlighter wall"/></div><button class="carousel-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button class="carousel-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><div class="carousel-dots"><button class="carousel-dot active" aria-label="Go to image 1"></button><button class="carousel-dot" aria-label="Go to image 2"></button></div></div></div><div class="rng-body"><h3 class="rng-title">Highlighters</h3><p class="rng-items">Fabric Sheet &middot; Stone Sheet &middot; Clay Clad</p><a class="rng-cta" href="highlighters.html?utm_source=website&utm_medium=range_card&utm_campaign=highlighters">Explore Highlighters <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div><a class="rng-stretch" href="highlighters.html?utm_source=website&utm_medium=range_card&utm_campaign=highlighters" aria-label="Explore Highlighters"></a></article>
     <article class="rng-card"><div class="rng-media"><div class="rng-cat">Interior</div><div class="carousel" data-autoplay="3600"><div class="carousel-track"><img loading="lazy" decoding="async" src="images/home/classic-walnut-plank-flooring-living-room.jpg" alt="Classic walnut plank flooring - living room"/><img loading="lazy" decoding="async" src="images/home/herringbone-dark-oak-flooring-living-room.jpg" alt="Herringbone dark oak flooring - living room"/></div><button class="carousel-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button class="carousel-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><div class="carousel-dots"><button class="carousel-dot active" aria-label="Go to image 1"></button><button class="carousel-dot" aria-label="Go to image 2"></button></div></div></div><div class="rng-body"><h3 class="rng-title">Flooring</h3><p class="rng-items">SPC Flooring &middot; Bamboo Flooring &middot; Engineered Wood &middot; Laminate Flooring</p><a class="rng-cta" href="flooring.html?utm_source=website&utm_medium=range_card&utm_campaign=flooring">Explore Flooring <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div><a class="rng-stretch" href="flooring.html?utm_source=website&utm_medium=range_card&utm_campaign=flooring" aria-label="Explore Flooring"></a></article>
-    <article class="rng-card rng-card--portrait"><div class="rng-media"><div class="rng-cat">Speciality</div><div class="carousel" data-autoplay="4500"><div class="carousel-track"><img loading="lazy" decoding="async" src="images/home/lift-interior.jpg" alt="Lift Interior" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/lift.jpg" alt="Lift" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/lift-interior-2.jpg" alt="Lift Interior" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/bonded-metal-door.jpg" alt="Bonded Metal Door" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/metal-sheet.jpg" alt="Metal Sheet" style="object-position:center center"/></div><button class="carousel-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button class="carousel-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><div class="carousel-dots"><button class="carousel-dot active" aria-label="Go to image 1"></button><button class="carousel-dot" aria-label="Go to image 2"></button><button class="carousel-dot" aria-label="Go to image 3"></button><button class="carousel-dot" aria-label="Go to image 4"></button><button class="carousel-dot" aria-label="Go to image 5"></button></div></div></div><div class="rng-body"><h3 class="rng-title">Forms &amp; Surfaces</h3><p class="rng-items">Bonded Metal Sheets &middot; Designer Glass &middot; Fused Metal &middot; Bonded Quartz</p><a class="rng-cta" href="forms-and-surfaces.html?utm_source=website&utm_medium=range_card&utm_campaign=forms-surfaces">Explore Forms &amp; Surfaces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div><a class="rng-stretch" href="forms-and-surfaces.html?utm_source=website&utm_medium=range_card&utm_campaign=forms-surfaces" aria-label="Explore Forms &amp; Surfaces"></a></article>
+    <article class="rng-card rng-card--portrait"><div class="rng-media"><div class="rng-cat">Interior</div><div class="carousel" data-autoplay="4500"><div class="carousel-track"><img loading="lazy" decoding="async" src="images/home/lift-interior.jpg" alt="Lift Interior" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/lift.jpg" alt="Lift" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/lift-interior-2.jpg" alt="Lift Interior" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/bonded-metal-door.jpg" alt="Bonded Metal Door" style="object-position:center center"/><img loading="lazy" decoding="async" src="images/home/metal-sheet.jpg" alt="Metal Sheet" style="object-position:center center"/></div><button class="carousel-btn prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><button class="carousel-btn next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><div class="carousel-dots"><button class="carousel-dot active" aria-label="Go to image 1"></button><button class="carousel-dot" aria-label="Go to image 2"></button><button class="carousel-dot" aria-label="Go to image 3"></button><button class="carousel-dot" aria-label="Go to image 4"></button><button class="carousel-dot" aria-label="Go to image 5"></button></div></div></div><div class="rng-body"><h3 class="rng-title">Forms &amp; Surfaces</h3><p class="rng-items">Bonded Metal Sheets &middot; Designer Glass &middot; Fused Metal &middot; Bonded Quartz</p><a class="rng-cta" href="forms-and-surfaces.html?utm_source=website&utm_medium=range_card&utm_campaign=forms-surfaces">Explore Forms &amp; Surfaces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div><a class="rng-stretch" href="forms-and-surfaces.html?utm_source=website&utm_medium=range_card&utm_campaign=forms-surfaces" aria-label="Explore Forms &amp; Surfaces"></a></article>
   </div>
 </div>
 </section>
 
 <section id="portfolio" class="portfolio-section">
   <div class="sec-head reveal">
-    <h2>Spaces We've Helped Shape</h2>
-    <p class="sec-sub">A few of the spaces we've worked on. Every project is different — different client, different brief, different material. This is some of what we've done.</p>
+    <h2>Projects We've Worked On</h2>
+    <p class="sec-sub">Some of our finished work, from hotels and clubs to restaurants and private homes.</p>
   </div>
   <div class="port-pager"><div class="port-track">
   <div class="port-page active" data-page="1"><div class="portfolio-grid reveal-stagger">
-    <div class="port-item port-1"><img loading="lazy" decoding="async" src="images/home/hyatt-centric.jpg" alt="Hyatt Centric"/><div class="port-label">Hyatt Centric — Cladding &amp; Facade</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-2"><img loading="lazy" decoding="async" src="images/home/drunken-teddy.jpg" alt="Drunken Teddy"/><div class="port-label">Drunken Teddy — Rooftop Decking</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-1"><img loading="lazy" decoding="async" src="images/home/hyatt-centric.jpg" alt="Hyatt Centric"/><div class="port-label">Hyatt Centric, Cladding &amp; Facade</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-2"><img loading="lazy" decoding="async" src="images/home/drunken-teddy.jpg" alt="Drunken Teddy"/><div class="port-label">Drunken Teddy, Rooftop Decking</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
     <div class="port-item port-3"><img loading="lazy" decoding="async" src="images/home/calcutta-swimming-club.jpg" alt="Calcutta Swimming Club"/><div class="port-label">Calcutta Swimming Club</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
     <div class="port-item port-4"><img loading="lazy" decoding="async" src="images/home/pool-decking.jpg" alt="Pool Decking"/><div class="port-label">Rooftop Pool Decking</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-5"><img loading="lazy" decoding="async" src="images/home/bonded-metal.jpg" alt="Bonded Metal"/><div class="port-label">Bonded Metal — Forms &amp; Surfaces</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-5"><img loading="lazy" decoding="async" src="images/home/bonded-metal.jpg" alt="Bonded Metal"/><div class="port-label">Bonded Metal, Forms &amp; Surfaces</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
   </div></div>
   <div class="port-page" data-page="2"><div class="portfolio-grid portfolio-grid-2 reveal-stagger">
-    <div class="port-item port-6"><img loading="lazy" decoding="async" src="images/home/lift-interior-3.jpg" alt="Lift Interior"/><div class="port-label">Lift Interior — Forms &amp; Surfaces</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-7"><img loading="lazy" decoding="async" src="images/home/cladding-project-6.jpg" alt="Residential Facade — Composite Cladding"/><div class="port-label">Residential Facade — Composite Cladding</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-8"><img loading="lazy" decoding="async" src="images/home/decorative-laminates-interior.jpg" alt="Decorative Laminates — Interior"/><div class="port-label">Decorative Laminates — Interior</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-6"><img loading="lazy" decoding="async" src="images/home/lift-interior-3.jpg" alt="Lift Interior"/><div class="port-label">Lift Interior, Forms &amp; Surfaces</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-7"><img loading="lazy" decoding="async" src="images/home/cladding-project-6.jpg" alt="Residential Facade, Composite Cladding"/><div class="port-label">Residential Facade, Composite Cladding</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-8"><img loading="lazy" decoding="async" src="images/home/decorative-laminates-interior.jpg" alt="Decorative Laminates, Interior"/><div class="port-label">Decorative Laminates, Interior</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
     <div class="port-item port-9"><img loading="lazy" decoding="async" src="images/home/bamboo-and-charcoal-louvres.jpg" alt="Bamboo and Charcoal Louvres"/><div class="port-label">Bamboo &amp; Charcoal Louvres</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-10"><img loading="lazy" decoding="async" src="images/home/wpc-decking-rooftop-terrace.jpg" alt="WPC decking rooftop terrace"/><div class="port-label">Rooftop Terrace — WPC Decking</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-10"><img loading="lazy" decoding="async" src="images/home/wpc-decking-rooftop-terrace.jpg" alt="WPC decking rooftop terrace"/><div class="port-label">Rooftop Terrace, WPC Decking</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
   </div></div>
   <div class="port-page" data-page="3"><div class="portfolio-grid portfolio-grid-3 reveal-stagger">
-    <div class="port-item port-13"><img loading="lazy" decoding="async" src="images/home/exterior-louvres-facade.jpg" alt="Exterior Louvres - Facade"/><div class="port-label">Exterior Louvres — Facade</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-13"><img loading="lazy" decoding="async" src="images/home/exterior-louvres-facade.jpg" alt="Exterior Louvres - Facade"/><div class="port-label">Exterior Louvres, Facade</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
     <div class="port-item port-14"><img loading="lazy" decoding="async" src="images/home/aluminium-louvre-screen.jpg" alt="Aluminium Louvre Screen"/><div class="port-label">Aluminium Louvre Screen</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-15"><img loading="lazy" decoding="async" src="images/home/wpc-pergola-terrace.jpg" alt="WPC Pergola - Terrace"/><div class="port-label">WPC Pergola — Terrace</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-16"><img loading="lazy" decoding="async" src="images/home/cladding-project.jpg" alt="Cladding project"/><div class="port-label">Composite Cladding — Facade</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-17"><img loading="lazy" decoding="async" src="images/home/lift-interior-onyx-and-burl-veneer.jpg" alt="Lift interior - onyx and burl veneer"/><div class="port-label">Lift Interior — Onyx &amp; Burl Veneer</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-15"><img loading="lazy" decoding="async" src="images/home/wpc-pergola-terrace.jpg" alt="WPC Pergola - Terrace"/><div class="port-label">WPC Pergola, Terrace</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-16"><img loading="lazy" decoding="async" src="images/home/cladding-project.jpg" alt="Cladding project"/><div class="port-label">Composite Cladding, Facade</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-17"><img loading="lazy" decoding="async" src="images/home/lift-interior-onyx-and-burl-veneer.jpg" alt="Lift interior - onyx and burl veneer"/><div class="port-label">Lift Interior, Onyx &amp; Burl Veneer</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
   </div></div>
   <div class="port-page" data-page="4"><div class="portfolio-grid portfolio-grid-4 reveal-stagger">
-    <div class="port-item port-18"><img loading="lazy" decoding="async" src="images/home/caring-minds-perforated-metal-facade.jpg" alt="Caring Minds - perforated metal facade"/><div class="port-label">Caring Minds — Facade &amp; Louvres</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-19"><img loading="lazy" decoding="async" src="images/home/cal-bistro-wpc-cladding-and-fins.jpg" alt="Cal Bistro - WPC cladding and fins"/><div class="port-label">Cal Bistro — Cladding &amp; Fins</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
-    <div class="port-item port-20"><img loading="lazy" decoding="async" src="images/home/residential-facade-composite-cladding-and-fins.jpg" alt="Residential facade - composite cladding and fins"/><div class="port-label">Residential Facade — Cladding &amp; Fins</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-18"><img loading="lazy" decoding="async" src="images/home/caring-minds-perforated-metal-facade.jpg" alt="Caring Minds - perforated metal facade"/><div class="port-label">Caring Minds, Facade &amp; Louvres</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-19"><img loading="lazy" decoding="async" src="images/home/cal-bistro-wpc-cladding-and-fins.jpg" alt="Cal Bistro - WPC cladding and fins"/><div class="port-label">Cal Bistro, Cladding &amp; Fins</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
+    <div class="port-item port-20"><img loading="lazy" decoding="async" src="images/home/residential-facade-composite-cladding-and-fins.jpg" alt="Residential facade - composite cladding and fins"/><div class="port-label">Residential Facade, Cladding &amp; Fins</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
     <div class="port-item port-22"><img loading="lazy" decoding="async" src="images/home/louvres-2.png" alt="Interior louvre panelling"/><div class="port-label">Interior Louvre Panelling</div><button class="port-expand" aria-label="Expand image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div>
   </div></div>
 </div></div>
@@ -1012,11 +1015,11 @@ h1 em{position:relative;display:inline-block}
 <section class="testi-section">
   <div class="sec-head reveal">
     <h2>What Our Clients Say</h2>
-    <p class="sec-sub">From architects to homeowners — what people say about working with Thinkwood.</p>
+    <p class="sec-sub">An architect, a developer and an interior designer on working with us.</p>
   </div>
   <div class="testi-grid reveal-stagger">
     <div class="tcard"><p class="tcard-quote">The quality of the cladding was exceptional. Thinkwood's team helped us pick the right product for our facade and stayed involved through the entire installation.</p><div class="tcard-author"><span class="tcard-name">Rohit Sengupta</span><span class="tcard-role">Principal Architect</span></div></div>
-    <div class="tcard"><p class="tcard-quote">We visited the Experience Centre before deciding — seeing the actual materials made all the difference. The team was knowledgeable and honest about what would work for our project.</p><div class="tcard-author"><span class="tcard-name">Priya Maheshwari</span><span class="tcard-role">Developer · Bengaluru</span></div></div>
+    <div class="tcard"><p class="tcard-quote">We visited the Experience Centre before deciding. Seeing the actual materials made all the difference. The team was knowledgeable and honest about what would work for our project.</p><div class="tcard-author"><span class="tcard-name">Priya Maheshwari</span><span class="tcard-role">Developer · Bengaluru</span></div></div>
     <div class="tcard"><p class="tcard-quote">Sourced composite cladding and decking for a large residential project. Timelines were met and the material has held up beautifully two years on.</p><div class="tcard-author"><span class="tcard-name">Aman Khanna</span><span class="tcard-role">Interior Designer · Mumbai</span></div></div>
   </div>
 </section>
@@ -1024,17 +1027,17 @@ h1 em{position:relative;display:inline-block}
 
 <section id="why" class="why-section">
   <div class="sec-head reveal">
-    <h2>We Take This Seriously</h2>
-    <p class="sec-sub">Anyone can sell material. We help you get it right — the product, the design, the execution.</p>
+    <h2>Why People Choose Thinkwood</h2>
+    <p class="sec-sub">We help you choose the product, work out the design and get it fitted properly.</p>
   </div>
   <div class="why-grid">
     <img loading="lazy" decoding="async" class="why-img" src="images/home/vertical-timber-batten-screen-detail.jpg" alt="Vertical timber batten screen detail"/>
     <div class="why-points reveal-stagger">
-      <div class="why-point"><span class="why-num">01</span><div><div class="why-title">Superior Materials &amp; Better Performance</div><p class="why-text">We deliver materials which are technically superior, more advanced and practical, with better performance and a longer lifespan than what you'd typically find elsewhere.</p></div></div>
-      <div class="why-point"><span class="why-num">02</span><div><div class="why-title">Design &amp; Installation</div><p class="why-text">Not sure which design best suits your project? We help you choose the right one and make sure it's installed properly, especially for exterior applications.</p></div></div>
-      <div class="why-point"><span class="why-num">03</span><div><div class="why-title">Built for Everyone</div><p class="why-text">Whether you're an architect with a large brief or someone renovating their home for the first time, we work with you the same way. No shortcuts, no different standards.</p></div></div>
-      <div class="why-point"><span class="why-num">04</span><div><div class="why-title">We Stay Involved</div><p class="why-text">We don't hand you the material and disappear. From picking the right product to making sure it's installed correctly, we're there at every step.</p></div></div>
-      <div class="why-point"><span class="why-num">05</span><div><div class="why-title">You Can Actually Reach Us</div><p class="why-text">No waiting rooms, no call centres. When you have a question about a material, a spec, or a project that's already underway, you talk to someone who knows the answer.</p></div></div>
+      <div class="why-point"><div><div class="why-title">Superior Materials &amp; Better Performance</div><p class="why-text">We deliver materials which are technically superior, more advanced and practical, with better performance and a longer lifespan than what you'd typically find elsewhere.</p></div></div>
+      <div class="why-point"><div><div class="why-title">Design &amp; Installation</div><p class="why-text">Not sure which design suits your project? We help you choose one and make sure it's installed properly, especially outdoors.</p></div></div>
+      <div class="why-point"><div><div class="why-title">Homes &amp; Large Projects</div><p class="why-text">You might be an architect with a large brief, or renovating your home for the first time. We work the same way for both.</p></div></div>
+      <div class="why-point"><div><div class="why-title">We Stay Involved</div><p class="why-text">We're with you from picking the product to checking it's installed correctly.</p></div></div>
+      <div class="why-point"><div><div class="why-title">You Can Reach Us Directly</div><p class="why-text">Call with a question about a material or a job in progress and you'll speak to someone who knows the answer.</p></div></div>
     </div>
   </div>
 </section>
@@ -1062,7 +1065,7 @@ h1 em{position:relative;display:inline-block}
 <section id="contact" class="contact-section">
   <div class="sec-head reveal">
     <h2>Got a Project in Mind?</h2>
-    <p class="sec-sub">Drop us a message with what you're working on. We'll come back with honest advice, the right material options, and a fair price.</p>
+    <p class="sec-sub">Tell us what you're working on and we'll come back with material options and a price.</p>
   </div>
   <div class="contact-grid">
     <div class="contact-info reveal">
@@ -1094,7 +1097,7 @@ h1 em{position:relative;display:inline-block}
         <select name="project_type"><option value="">Interior / Exterior?</option><option>Interior</option><option>Exterior</option><option>Both</option></select>
       </label>
       </details>
-      <button type="submit" class="submit-btn">Send Inquiry</button>
+      <button type="submit" class="submit-btn">Send Enquiry</button>
     </form>
   </div>
 </section>
@@ -1103,12 +1106,12 @@ h1 em{position:relative;display:inline-block}
     <h2>Things People Often Ask</h2>
   </div>
   <div class="faq-list reveal">
-    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Do you provide installation along with the materials?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Yes — for most exterior products (cladding, decking, louvres, pergolas) we offer full installation. We don't just supply and disappear; we stay involved to make sure it's done right. For interior products, we can recommend trusted installers from our network.</div></div>
-    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Is there a minimum order quantity?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">There's no hard minimum for most products. We work with small residential renovations and large commercial developments alike. Certain special-order items may have minimums — we'll tell you upfront.</div></div>
-    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">How long does delivery typically take?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Stock items ship within 5–10 working days locally. Custom or imported products have a 3–6 week lead time. We'll give you an accurate timeline when you get in touch.</div></div>
-    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Can I visit to see the products before ordering?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Absolutely — that's what the Experience Centre is for. Visit us at 13C Paul Mansions, 6 Bishop Lefroy Rd (Near Tata Tea), Kolkata 700020. Mon–Sat, 10:30 AM to 7 PM. We recommend calling ahead so we can dedicate time to you.</div></div>
-    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Are your exterior products suitable for the Indian climate?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Yes — climate suitability is one of our core selection criteria. All exterior products are tested for UV resistance, moisture, heat, and coastal conditions. We won't recommend something we don't believe will hold up.</div></div>
-    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Do you work with architects and interior designers?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Yes, and we enjoy it. We regularly work with architects, interior designers, contractors, and developers. We provide samples, specs, installation drawings, and technical support to help you specify correctly.</div></div>
+    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Do you provide installation along with the materials?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Yes. We offer full installation for most exterior products (cladding, decking, louvres, pergolas) and stay involved to make sure it's done right. For interior products, we can recommend trusted installers from our network.</div></div>
+    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Is there a minimum order quantity?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">There's no minimum for most products. We work on small home renovations and large commercial jobs. Some special-order items may have one, and we'll tell you before you order.</div></div>
+    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">How long does delivery typically take?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Stock items ship within 5–10 working days locally. Custom or imported products take 3–6 weeks. We'll give you an accurate timeline when you get in touch.</div></div>
+    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Can I visit to see the products before ordering?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Yes, that's what the Experience Centre is for. Visit us at 13C Paul Mansions, 6 Bishop Lefroy Rd (Near Tata Tea), Kolkata 700020. Mon–Sat, 10:30 AM to 7 PM. Please call ahead so we can keep time for you.</div></div>
+    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Are your exterior products suitable for the Indian climate?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Yes. We choose exterior products for this climate. All of them are tested for UV resistance, moisture, heat and coastal conditions. We won't recommend something we don't believe will hold up.</div></div>
+    <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Do you work with architects and interior designers?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer">Yes. We regularly work with architects, interior designers, contractors and developers. We can send samples, specs and installation drawings, and answer technical questions.</div></div>
   </div>
 </section>
 
@@ -1117,7 +1120,7 @@ h1 em{position:relative;display:inline-block}
     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
     <span>@thinkwood.in</span>
   </a>
-  <p class="ig-cta-text">Follow us on Instagram for project updates, material inspiration, and behind-the-scenes from our installations.</p>
+  <p class="ig-cta-text">Follow us on Instagram for project photos and a look behind the scenes at our installations.</p>
 </section>
 
 <footer class="footer-main">
@@ -1366,13 +1369,13 @@ h1 em{position:relative;display:inline-block}
         btn.style.background = '#3D4A30';
         form.reset();
       } else {
-        btn.textContent = 'Error — please try WhatsApp';
+        btn.textContent = "Didn't send. Try WhatsApp";
         btn.style.background = '#8B3A3A';
         btn.disabled = false;
       }
     })
     .catch(function() {
-      btn.textContent = 'Error — please try WhatsApp';
+      btn.textContent = "Didn't send. Try WhatsApp";
       btn.style.background = '#8B3A3A';
       btn.disabled = false;
     });

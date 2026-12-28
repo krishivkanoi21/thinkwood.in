@@ -47,9 +47,9 @@
      PHOTOS: the hero, all 12 product cards and the "Our Work" grid use real
        images extracted from the supplied catalogue PDFs (saved to
        /website/images/). Card and hero shots are catalogue texture/render
-       photography; laminate cards use cropped colour-swatch chart photos
-       since Originals MCS / Super Matt / Surface Matters have no lifestyle
-       photography in their source PDFs. "Our Work" images are catalogue
+       photography. Each card leads with a room photo where its catalogue has
+       one; Originals MCS, Elemet and Cressida have none, so they show the
+       material itself. "Our Work" images are catalogue
        lifestyle renders (mostly the Thinkwood-branded HDHMR book, plus
        Snazzy/Trendy/Woodvents/Groove supplier renders) — not confirmed
        photos of completed Thinkwood installations. Swap in real project
@@ -155,6 +155,7 @@ h3{font-family:'Jost',sans-serif;font-weight:500;font-size:1.02rem;line-height:1
   border:1px solid var(--oak);color:var(--oak);text-decoration:none;transition:all .25s;white-space:nowrap;
 }
 .nav-cta:hover{background:var(--oak);color:var(--light)}
+@media (max-width:1020px){ .nav-links{display:none} .nav-cta{margin-left:auto} }
 @media (max-width:900px){
   .nav-links{display:none}
   .logo-img{height:42px}
@@ -542,7 +543,7 @@ body.qv-lock{overflow:hidden}
 <!-- ===== NAV ===== -->
 <div class="topbar">
 <nav id="navbar">
-  <a href="index.html" class="nav-home"><img class="logo-img" src="images/logo.png" alt="Thinkwood Decorative Woods" width="160" height="38"></a>
+  <a href="index.html" class="nav-home"><img class="logo-img" src="images/cladding/logo-nav.png" alt="Thinkwood Decorative Woods"></a>
   <ul class="nav-links">
     <li><a href="#laminates">Laminates</a></li>
     <li><a href="#materials">Louvres &amp; Panels</a></li>
@@ -600,7 +601,7 @@ body.qv-lock{overflow:hidden}
     <div class="sec-head reveal">
       <h2>Laminates for<br><em>shutters and furniture.</em></h2>
       <p class="lede">A mineral composite sheet, bendable polymer in soft-touch matt and mirror
-        high gloss, and the full 464-design decorative laminate catalogue. Every one is stocked or indented by us, and
+        high gloss, and the full 464-design decorative laminate catalogue. Every one is kept in stock or ordered in, and
         comes with a physical sample before you commit.</p>
     </div>
 
@@ -611,10 +612,11 @@ body.qv-lock{overflow:hidden}
 
       <article class="pcard reveal" id="originals-mcs" data-short="Originals MCS">
         <div class="pcard-media">
-          <span class="pcard-tag">Laminate</span>
-          <img src="images/card-originals-mcs.jpg" alt="Originals MCS woven-texture finish close-up" loading="lazy" data-g>
+          <span class="pcard-tag">Mineral Sheet</span>
+          <img src="images/laminates/originals-mcs-textures.jpg" alt="Four Originals MCS textures side by side: brown leather, teal ribbed, white quilted and olive linen" loading="lazy" data-g>
             <img data-g data-src="images/laminates/originals-mcs-2.jpg" alt="Originals MCS laminate in teal">
             <img data-g data-src="images/laminates/originals-mcs-3.jpg" alt="Originals MCS laminate in a white quilted texture">
+            <img data-g data-src="images/card-originals-mcs.jpg" alt="Originals MCS laminate in a brown leather texture">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
@@ -635,9 +637,9 @@ body.qv-lock{overflow:hidden}
       <article class="pcard reveal" id="super-matt" data-short="Super Matt">
         <div class="pcard-media">
           <span class="pcard-tag">Laminate</span>
-          <img src="images/card-super-matt.jpg" alt="Super Matt colour swatch chart" loading="lazy" data-g>
-            <img data-g data-src="images/laminates/super-matt-2.jpg" alt="Super Matt laminate shades in neutrals">
-            <img data-g data-src="images/laminates/super-matt-3.jpg" alt="Super Matt laminate shades in greys and blues">
+          <img src="images/laminates/super-matt-kitchen.jpg" alt="Kitchen with grey Super Matt laminate cabinets and island" loading="lazy" data-g>
+            <img data-g data-src="images/laminates/super-matt-colours-1.jpg" alt="Super Matt laminate colours, whites, creams and browns">
+            <img data-g data-src="images/laminates/super-matt-colours-2.jpg" alt="Super Matt laminate colours, greys, greens and blues">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
@@ -681,7 +683,7 @@ body.qv-lock{overflow:hidden}
       <article class="pcard reveal" id="surface-matters" data-short="Surface Matters">
         <div class="pcard-media">
           <span class="pcard-tag">Laminate</span>
-          <img src="images/card-surface-matters.jpg" alt="Surface Matters marble-look laminate finish" loading="lazy" data-g>
+          <img src="images/laminates/surface-matters-walls.jpg" alt="Surface Matters laminates on doors and walls: a wood chevron, a woven check and a white marble look" loading="lazy" data-g>
             <img data-g data-src="images/laminates/surface-matters-2.jpg" alt="Surface Matters laminate in Country Cedar">
             <img data-g data-src="images/laminates/surface-matters-3.jpg" alt="Surface Matters laminate in Peruvian Walnut">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
@@ -710,7 +712,7 @@ body.qv-lock{overflow:hidden}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Louvres, fluted panels<br><em>and wall boards.</em></h2>
-      <p class="lede">Louvres, fluted and flexible fluted panels, wall boards, tongue-and-groove wall panels and skirting in bamboo-fibre, HDHMR, HDF, MDF and WPC composite. We also have large-format SPC wall cladding. Every one is stocked or indented by us, and comes with a
+      <p class="lede">Louvres, fluted and flexible fluted panels, wall boards, tongue-and-groove wall panels and skirting in bamboo-fibre, HDHMR, HDF, MDF and WPC composite. We also have large-format SPC wall cladding. Every one is kept in stock or ordered in, and comes with a
         physical sample before you commit.</p>
     </div>
 
@@ -719,10 +721,11 @@ body.qv-lock{overflow:hidden}
 
     <div class="grid" id="cardGrid">
 
-      <article class="pcard reveal" id="snazzy-bamboo-louvres" data-short="Snazzy Bamboo Louvres">
+      <article class="pcard reveal" id="snazzy-bamboo-louvres" data-short="Snazzy Bamboo">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre</span>
-          <img src="images/portfolio-snazzy-living-room.jpg" alt="Snazzy Bamboo Louvres fluted profile, charcoal finish" loading="lazy" data-g>
+          <img src="images/laminates/snazzy-bamboo-louvres-room.jpg" alt="Living room wall in olive Snazzy bamboo louvres behind a green armchair" loading="lazy" data-g>
+            <img data-g data-src="images/portfolio-snazzy-living-room.jpg" alt="Snazzy bamboo louvres in a grey-green finish">
             <img data-g data-src="images/laminates/snazzy-bamboo-louvres-2.jpg" alt="Snazzy bamboo louvres in a sand finish">
             <img data-g data-src="images/laminates/snazzy-bamboo-louvres-3.jpg" alt="Snazzy bamboo louvres in a dark finish">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
@@ -745,7 +748,8 @@ body.qv-lock{overflow:hidden}
       <article class="pcard reveal" id="trendy-louvres-mcs" data-short="Trendy Louvres &amp; MCS">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre + Sheet</span>
-          <img src="images/portfolio-trendy-reading-corner.jpg" alt="Trendy Louvres and MCS fluted profile, slate finish" loading="lazy" data-g>
+          <img style="object-position:center 80%" src="images/laminates/trendy-louvres-mcs-room.jpg" alt="Room with grey Trendy louvres beside a textured mineral composite wall and a pink armchair" loading="lazy" data-g>
+            <img data-g data-src="images/portfolio-trendy-reading-corner.jpg" alt="Trendy louvres in a light grey finish">
             <img data-g data-src="images/laminates/trendy-louvres-mcs-2.jpg" alt="Trendy louvres in a deep teal finish">
             <img data-g data-src="images/laminates/trendy-louvres-mcs-3.jpg" alt="Mineral composite sheet in a stone texture">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
@@ -768,7 +772,8 @@ body.qv-lock{overflow:hidden}
       <article class="pcard reveal" id="woodvents-louvres" data-short="Woodvents Louvres">
         <div class="pcard-media">
           <span class="pcard-tag">Louvre</span>
-          <img src="images/portfolio-woodvents-living-room.jpg" alt="Woodvents Louvres fluted profile in a timber finish" loading="lazy" data-g>
+          <img src="images/laminates/woodvents-louvres-room.jpg" alt="Woodvents louvre panel in a warm wood finish behind a wooden chair" loading="lazy" data-g>
+            <img data-g data-src="images/portfolio-woodvents-living-room.jpg" alt="Woodvents louvres in a pale wood finish">
             <img data-g data-src="images/laminates/woodvents-louvres-2.jpg" alt="Woodvents louvres in a walnut finish">
             <img data-g data-src="images/laminates/woodvents-louvres-3.jpg" alt="Woodvents louvres in a natural oak finish">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
@@ -790,15 +795,15 @@ body.qv-lock{overflow:hidden}
 
       <article class="pcard reveal" id="elemet-panels" data-short="Elemet Panels">
         <div class="pcard-media">
-          <span class="pcard-tag">Louvre Panel</span>
-          <img src="images/card-elemet-panels.jpg" alt="Elemet Panels square-rib texture close-up" loading="lazy" data-g>
-            <img data-g data-src="images/laminates/elemet-panels-2.jpg" alt="Elemet panels in a brushed gold finish">
+          <span class="pcard-tag">Louvre</span>
+          <img src="images/laminates/elemet-panels-2.jpg" alt="Elemet panels in a brushed gold finish" loading="lazy" data-g>
             <img data-g data-src="images/laminates/elemet-panels-3.jpg" alt="Elemet panels in an olive finish">
+            <img data-g data-src="images/card-elemet-panels.jpg" alt="Elemet panels with square ribs in white">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>Elemet Panels</h3>
-          <p>Interior louvre panelling in three ready-made sections: square rib, rounded flute and peaked rib. Every rib is identical down a 2.9 m length, and the panels go up on adhesive, with no batten frame.</p>
+          <p>Interior louvre panelling in three ready-made sections: square rib, rounded flute and peaked rib. Every rib is identical down a 2.9 m length, and the panels are glued straight to the wall, with no frame behind them.</p>
           <ul class="specs">
             <li>Size <b>2900 × 224–228 mm</b></li>
             <li>Thickness <b>6, 10 or 11 mm</b></li>
@@ -813,8 +818,9 @@ body.qv-lock{overflow:hidden}
 
       <article class="pcard reveal" id="groove-in-wood" data-short="Groove in Wood">
         <div class="pcard-media">
-          <span class="pcard-tag">Groove Panel</span>
-          <img src="images/portfolio-groove-lounge-alcove.jpg" alt="Groove in Wood reeded panel in a natural oak finish" loading="lazy" data-g>
+          <span class="pcard-tag">Louvre</span>
+          <img style="object-position:center 72%" src="images/laminates/groove-in-wood-room.jpg" alt="Lounge with Groove in Wood panelling inside a lit arch behind a curved sofa" loading="lazy" data-g>
+            <img data-g data-src="images/portfolio-groove-lounge-alcove.jpg" alt="Groove in Wood panelling in a natural oak finish">
             <img data-g data-src="images/laminates/groove-in-wood-2.jpg" alt="Groove in Wood panelling in a dark oak finish">
             <img data-g data-src="images/laminates/groove-in-wood-3.jpg" alt="Groove in Wood panelling in a grey wash">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
@@ -837,9 +843,10 @@ body.qv-lock{overflow:hidden}
       <article class="pcard reveal" id="cressida-skirting" data-short="Cressida Skirting">
         <div class="pcard-media">
           <span class="pcard-tag">Skirting</span>
-          <img src="images/site-cressida-reception.jpg" alt="Cressida Skirting profile in a timber finish" loading="lazy" data-g>
+          <img src="images/laminates/cressida-skirting-boards.jpg" alt="Three Cressida skirting boards in walnut, bone and deep teal, showing the stepped top edge" loading="lazy" data-g>
             <img data-g data-src="images/laminates/cressida-skirting-2.jpg" alt="Cressida skirting in a walnut finish">
             <img data-g data-src="images/laminates/cressida-skirting-3.jpg" alt="Cressida skirting in mustard">
+            <img data-g data-src="images/site-cressida-reception.jpg" alt="Cressida skirting in a light oak finish">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
@@ -857,9 +864,9 @@ body.qv-lock{overflow:hidden}
         </div>
       </article>
 
-      <article class="pcard reveal" id="hdhmr-designer-panels" data-short="HDHMR Designer Panels">
+      <article class="pcard reveal" id="hdhmr-designer-panels" data-short="Designer Panels">
         <div class="pcard-media">
-          <span class="pcard-tag">Wall Panel</span>
+          <span class="pcard-tag">Louvre</span>
           <img src="images/laminates/hdhmr-designer-panels-1.jpg" alt="HDHMR designer panels lining a bedroom wall" loading="lazy" data-g>
             <img data-g data-src="images/laminates/hdhmr-designer-panels-2.jpg" alt="HDHMR designer panels in a green dining room">
             <img data-g data-src="images/laminates/hdhmr-designer-panels-3.jpg" alt="HDHMR designer panels in a bedroom">
@@ -885,12 +892,12 @@ body.qv-lock{overflow:hidden}
           <span class="pcard-tag">Fluted Panel</span>
           <img src="images/laminates/versaflute-1.jpg" alt="VersaFlute fluted panels on a full-height wall" loading="lazy" data-g>
             <img data-g data-src="images/laminates/versaflute-2.jpg" alt="VersaFlute slatted ceiling running out to a covered terrace">
-            <img data-g data-src="images/laminates/versaflute-3.jpg" alt="VersaFlute panels lining an exterior soffit">
+            <img data-g data-src="images/laminates/versaflute-3.jpg" alt="VersaFlute panels lining an exterior ceiling">
           <button class="pcard-zoom" type="button" aria-label="Open full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4zm16 0v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4h6zM4 20v-6h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm16 0h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V14h2v6z"/></svg></button>
         </div>
         <div class="pcard-body">
           <h3>VersaFlute</h3>
-          <p>Fluted wall and ceiling panels with a printed, embossed PVC face over a hollow WPC core. It looks like a solid timber batten wall, without the swelling, splitting or termites. Nine profiles from a fine 8 mm flute to a deep 27 mm rib, clipped to battens or bonded direct, and rated for covered exteriors and soffits.</p>
+          <p>Fluted wall and ceiling panels with a printed, embossed PVC face over a hollow WPC core. It looks like a solid timber slat wall, without the swelling, splitting or termites. Nine profiles from a fine 8 mm flute to a deep 27 mm rib, clipped to strips on the wall or glued straight on, and rated for covered outdoor areas and ceilings.</p>
           <ul class="specs">
             <li>Size <b>Up to 2950 mm long</b></li>
             <li>Thickness <b>8–27 mm</b></li>
@@ -1005,7 +1012,7 @@ body.qv-lock{overflow:hidden}
         </div>
         <div class="pcard-body">
           <h3>WPC Wall Boards</h3>
-          <p>Wood-plastic composite boards with a rich timber grain and very little upkeep. They are moisture-proof and termite-proof and never need polishing, so they suit kitchens, bathrooms, offices and sheltered exteriors. Run the broad 320 mm board alone for a calm wall, or alternate it with the slim 160 mm board for a board-and-batten rhythm.</p>
+          <p>Wood-plastic composite boards with a rich timber grain and very little upkeep. They are moisture-proof and termite-proof and never need polishing, so they suit kitchens, bathrooms, offices and sheltered exteriors. Run the broad 320 mm board alone for a calm wall, or alternate it with the slim 160 mm board for a pattern of wide and narrow boards.</p>
           <ul class="specs">
             <li>Size <b>2900 × 320 or 160 mm</b></li>
             <li>Thickness <b>25 mm</b></li>
@@ -1091,9 +1098,9 @@ body.qv-lock{overflow:hidden}
     <div class="steps reveal">
       <div class="step"><div class="step-n">01</div><h3>Tell Us The Space</h3><p>Area, room type and the profile you have in mind: fluted, ribbed, grooved or flat panel.</p></div>
       <div class="step"><div class="step-n">02</div><h3>Samples On Your Desk</h3><p>Physical swatches within 24 hours locally, couriered elsewhere in the east.</p></div>
-      <div class="step"><div class="step-n">03</div><h3>Measure &amp; BOQ</h3><p>Panel layout, framework and wastage, all priced as one line.</p></div>
-      <div class="step"><div class="step-n">04</div><h3>Supply</h3><p>Ex-stock from our warehouse, or indented against your programme dates.</p></div>
-      <div class="step"><div class="step-n">05</div><h3>Installation</h3><p>Our trained applicators, so material and workmanship sit with one party.</p></div>
+      <div class="step"><div class="step-n">03</div><h3>Measure &amp; Quote</h3><p>Panel layout, framework and wastage, all in one price.</p></div>
+      <div class="step"><div class="step-n">04</div><h3>Supply</h3><p>From our warehouse, or ordered in to suit your site dates.</p></div>
+      <div class="step"><div class="step-n">05</div><h3>Installation</h3><p>Our trained fitters, so one company answers for both the material and the work.</p></div>
     </div>
   </div>
 </section>
@@ -1105,13 +1112,13 @@ body.qv-lock{overflow:hidden}
       <h2>Common laminate and louvre <em>questions.</em></h2>
     </div>
     <div class="faq reveal">
-      <details open><summary>Can these louvres and panels be used outdoors?</summary><p>All seven ranges (Snazzy, Trendy, Woodvents, Groove in Wood, Elemet, Cressida, HDHMR) are water and termite resistant, so they hold up in kitchens, wash areas and covered balconies. VersaFlute's WPC profiles are also rated for covered exteriors and soffits, and SPC Wall Cladding is fully waterproof for washrooms and wet interior walls. They're not a facade-grade product for fully exposed exterior walls. For open-air facades and boundary screens, ask us about the aluminium and WPC options on our <a href="cladding.html#materials">cladding range</a>.</p></details>
+      <details open><summary>Can these louvres and panels be used outdoors?</summary><p>All seven ranges (Snazzy, Trendy, Woodvents, Groove in Wood, Elemet, Cressida, HDHMR) are water and termite resistant, so they hold up in kitchens, wash areas and covered balconies. VersaFlute's WPC profiles are also rated for covered outdoor areas and ceilings, and SPC Wall Cladding is fully waterproof for washrooms and wet interior walls. They're not a facade-grade product for fully exposed exterior walls. For open-air facades and boundary screens, ask us about the aluminium and WPC options on our <a href="cladding.html#materials">cladding range</a>.</p></details>
       <details><summary>What's the difference between Super Matt and Surface Matters?</summary><p>Super Matt is a bendable polymer laminate in 24 solid colours, built for shutter edges and 180° wraps where a joint would otherwise show. Surface Matters is the full decorative book, with 464 designs across woodgrains, stone and solids, for everything that isn't a curved or wrapped edge.</p></details>
       <details><summary>Does Originals MCS need edge banding?</summary><p>Yes. A matching 25 mm edge band is available for every finish. Super Matt is the one range in this book that doesn't need banding, since the polymer itself wraps a 180° return.</p></details>
       <details><summary>What's the difference between Woodvents and Groove in Wood?</summary><p>Both are reeded L-8/L-15/L-16 profile panels, but Woodvents cuts a deeper, wider-pitched groove built to read across a full-height wall, while Groove in Wood is a tighter, shallower reed closer to traditional beadboard. Groove in Wood is better suited to shutters and headboards seen up close.</p></details>
       <details><summary>What is the Mineral Composite Sheet (MCS)?</summary><p>A flat 1.5 mm sheet in the same finish family as the Snazzy and Trendy louvres, used to fill in flat wall sections between fluted panels so a room reads as one material at different depths rather than a patchwork.</p></details>
-      <details><summary>Do you supply only, or install as well?</summary><p>Both. Most clients take supply plus installation through our applicators so material and workmanship stay with one party. Supply-only is available if your carpenter or contractor is already appointed.</p></details>
-      <details><summary>How long from order to delivery?</summary><p>Stock profiles ship within 3–7 working days locally. Custom colours and larger production runs carry a 2–4 week lead time. You'll get an accurate date in writing before the order is released.</p></details>
+      <details><summary>Do you supply only, or install as well?</summary><p>Both. Most clients have our own fitters install it, so one company answers for both the material and the work. We can also supply only, if you already have a carpenter or contractor.</p></details>
+      <details><summary>How long from order to delivery?</summary><p>Stock profiles ship within 3–7 working days locally. Custom colours and larger production runs take 2–4 weeks. You'll get an accurate date in writing before the order is released.</p></details>
       <details><summary>Is there a minimum order?</summary><p>There's no hard minimum, so a single feature wall, partition or skirting run is fine. Custom colour batches on any profile do carry a practical minimum, and we'll flag that upfront.</p></details>
       <details><summary>Can we see the material before ordering?</summary><p>Yes. Visit the Experience Centre at 13C Paul Mansions, 6 Bishop Lefroy Road, Mon–Sat 10:30 AM to 7 PM, to see full panels and profiles mounted. Call ahead so we can set aside time for you.</p></details>
     </div>
@@ -1204,7 +1211,7 @@ body.qv-lock{overflow:hidden}
           </div>
         </details>
         <div class="full">
-          <button type="submit" class="btn-primary" data-fs-submit-btn>Send Inquiry</button>
+          <button type="submit" class="btn-primary" data-fs-submit-btn>Send Enquiry</button>
           <p class="consent">We'll only use this to answer your enquiry.</p>
         </div>
       </form>
@@ -1314,11 +1321,11 @@ body.qv-lock{overflow:hidden}
 {"@type":"Service","name":"Laminates, Louvres, Screens and Wall Panel Supply and Installation","serviceType":"Decorative laminates plus bamboo-fibre, HDHMR and WPC louvres, fluted panels, SPC wall cladding, tongue-and-groove wall panels and skirting","areaServed":[{"@type":"City","name":"Kolkata"},{"@type":"State","name":"West Bengal"}],"provider":{"@type":"LocalBusiness","name":"Thinkwood Decorative Woods","telephone":"+91-98300-20010","email":"thinkwood.ashish@gmail.com","url":"https://thinkwood.in","address":{"@type":"PostalAddress","streetAddress":"13C Paul Mansions, 6 Bishop Lefroy Road","addressLocality":"Kolkata","addressRegion":"West Bengal","postalCode":"700020","addressCountry":"IN"}}},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thinkwood.in/"},{"@type":"ListItem","position":2,"name":"Laminates, Louvres & Panels","item":"https://thinkwood.in/laminates-and-louvres.html"}]},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can these louvres and panels be used outdoors?","acceptedAnswer":{"@type":"Answer","text":"The seven bamboo-fibre and HDHMR louvre and panel ranges are water and termite resistant and suit kitchens, wash areas and covered balconies. VersaFlute is also rated for covered exteriors and soffits, and SPC Wall Cladding is fully waterproof for washrooms and wet interior walls. None of these is a facade-grade exterior product. For open-air facades, ask about the aluminium and WPC options on the cladding range."}},
+{"@type":"Question","name":"Can these louvres and panels be used outdoors?","acceptedAnswer":{"@type":"Answer","text":"The seven bamboo-fibre and HDHMR louvre and panel ranges are water and termite resistant and suit kitchens, wash areas and covered balconies. VersaFlute is also rated for covered outdoor areas and ceilings, and SPC Wall Cladding is fully waterproof for washrooms and wet interior walls. None of these is a facade-grade exterior product. For open-air facades, ask about the aluminium and WPC options on the cladding range."}},
 {"@type":"Question","name":"What's the difference between Super Matt and Surface Matters?","acceptedAnswer":{"@type":"Answer","text":"Super Matt is a bendable polymer laminate in 24 solid colours for shutter edges and 180-degree wraps. Surface Matters is the full decorative book of 464 designs for everything else."}},
 {"@type":"Question","name":"What's the difference between Woodvents and Groove in Wood?","acceptedAnswer":{"@type":"Answer","text":"Both are reeded panels, but Woodvents cuts a deeper, wider-pitched groove for full-height walls, while Groove in Wood is a tighter, shallower reed closer to traditional beadboard."}},
 {"@type":"Question","name":"What is the Mineral Composite Sheet (MCS)?","acceptedAnswer":{"@type":"Answer","text":"A flat 1.5mm sheet matching the Snazzy and Trendy louvre finishes, used to fill flat wall sections between fluted panels."}},
-{"@type":"Question","name":"How long from order to delivery?","acceptedAnswer":{"@type":"Answer","text":"Stock profiles ship within 3-7 working days locally. Custom colours and larger production runs carry a 2-4 week lead time."}}
+{"@type":"Question","name":"How long from order to delivery?","acceptedAnswer":{"@type":"Answer","text":"Stock profiles ship within 3-7 working days locally. Custom colours and larger production runs take 2-4 weeks."}}
 ]}]}
 </script>
 
